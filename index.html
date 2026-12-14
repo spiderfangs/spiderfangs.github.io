@@ -1067,13 +1067,13 @@ function initHerWorld() {
     let saved = '0'; try { saved = localStorage.getItem(KEY) || '0' } catch (e) {}
     start = saved === '1'
   }
-  // tab icon follows the side: pink paw for mine, rose bunny for hers
+  // tab icon follows the side: black paw for mine, pink bunny for hers
   function setFavicon(her) {
     const fav = document.getElementById('fav')
     if (!fav) return
     const svg = (her ? BUNNY : PAW)
       .replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ')
-      .replace(/currentColor/g, her ? '#c76d96' : '#ff8fbf')
+      .replace(/currentColor/g, her ? '#ff8fbf' : '#111')
     fav.href = 'data:image/svg+xml,' + encodeURIComponent(svg)
   }
 
