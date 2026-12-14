@@ -1011,8 +1011,19 @@ function initHerWorld() {
   bunny.innerHTML = BUNNY
   bunny.addEventListener('click', () => apply(!on, true))
 
-  let saved = '0'; try { saved = localStorage.getItem(KEY) || '0' } catch (e) {}
-  if (saved === '1') apply(true, false)
+  // which side to open on: ?her / ?me first, then the domain, then whatever was saved
+  const params = new URLSearchParams(location.search)
+  const host   = location.hostname.replace(/^www\./, '')
+  let start
+  if (params.has('her'))             start = true
+  else if (params.has('me'))         start = false
+  else if (host === 'girlfie.org')   start = true
+  else if (host === 'boyfie.org')    start = false
+  else {
+    let saved = '0'; try { saved = localStorage.getItem(KEY) || '0' } catch (e) {}
+    start = saved === '1'
+  }
+  if (start) apply(true, false)
 }
 
 // ── which discord id lanyard is showing ──
