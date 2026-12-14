@@ -466,6 +466,22 @@
     body.princess-mode .trk-item:hover { background: rgba(231,150,185,0.07); }
     body.princess-mode .trk-item.active { background: rgba(231,150,185,0.1); }
 
+    /* ── cleanup pass, dark side only (her world untouched) ── */
+    :root { --muted: #5c5c5c; }
+    body:not(.princess-mode) .section-lbl,
+    body:not(.princess-mode) .queue-lbl,
+    body:not(.princess-mode) .vol-lbl,
+    body:not(.princess-mode) .gal-num { font-size: 9.5px; letter-spacing: 0.16em; }
+    body:not(.princess-mode) .timestamps,
+    body:not(.princess-mode) .trk-num,
+    body:not(.princess-mode) .s-handle,
+    body:not(.princess-mode) .s-status-row { font-size: 10px; }
+    body:not(.princess-mode) .gal-cap { font-size: 11px; color: var(--text); }
+    body:not(.princess-mode) .p-label { font-size: 11px; }
+    body:not(.princess-mode) .p-rule { display: none; }
+    body:not(.princess-mode) .p-header { padding: 9px 14px; }
+    body:not(.princess-mode) .trk-item { padding-top: 10px; padding-bottom: 10px; }
+
     /* 9 ─ aaaa screen fix  */
     @media (prefers-reduced-motion: reduce) {
       body.princess-mode .sb-avatar::after { animation: none !important; }
@@ -704,7 +720,7 @@ function buildMain() {
     <div class="panel">
       <div class="p-header">
         <span class="p-label">about</span>
-        <span style="color:var(--muted);font-size:9px">──</span>
+        <span class="p-rule" style="color:var(--muted);font-size:9px">──</span>
       </div>
       <div class="about-txt">${SITE.about}</div>
     </div>
