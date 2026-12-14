@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>lovefool</title>
+  <link rel="icon" id="fav" type="image/svg+xml" href="" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet" />
@@ -481,6 +482,32 @@
     body:not(.princess-mode) .p-rule { display: none; }
     body:not(.princess-mode) .p-header { padding: 9px 14px; }
     body:not(.princess-mode) .trk-item { padding-top: 10px; padding-bottom: 10px; }
+
+    /* volume: short slider pushed right, so the seek bar is the obvious one */
+    body:not(.princess-mode) .vol-row { flex: 0 0 auto; margin-left: auto; }
+    body:not(.princess-mode) .vol-row .range-w { flex: none; width: 90px; }
+
+    /* gallery: photo full width, counter / caption / arrows in one row under it */
+    body:not(.princess-mode) .gal-body { flex-direction: column; min-height: 0; }
+    body:not(.princess-mode) .gal-img-w { border-right: none; border-bottom: 1px solid var(--border); }
+    body:not(.princess-mode) .gal-img-w img { max-height: 380px; }
+    body:not(.princess-mode) .gal-side { width: auto; flex-direction: row; align-items: center; gap: 14px; padding: 10px 14px; }
+    body:not(.princess-mode) .gal-side > div:first-child { display: flex; align-items: baseline; gap: 12px; min-width: 0; }
+    body:not(.princess-mode) .gal-num { margin-bottom: 0; flex-shrink: 0; }
+    body:not(.princess-mode) .gal-nav { flex-direction: row; align-items: center; gap: 14px; flex-shrink: 0; }
+
+    /* alt accounts: let the stacked edges actually show, drop the empty gap */
+    body:not(.princess-mode) .acct-stack:not(.open) .alt-box { opacity: 0.9; filter: none; border-color: var(--border-2); }
+    body:not(.princess-mode) #discord-activity:empty { display: none; }
+
+    /* a bit wider sidebar so handles fit */
+    @media (min-width: 701px) {
+      body:not(.princess-mode) .sidebar { width: 184px; }
+    }
+    /* big monitors: same look, just scaled up */
+    @media (min-width: 1500px) {
+      body:not(.princess-mode) .page-wrap { zoom: 1.15; }
+    }
 
     /* 9 ─ aaaa screen fix  */
     @media (prefers-reduced-motion: reduce) {
@@ -1016,6 +1043,7 @@ function initHerWorld() {
     if (HER_WORLD.swapMusic && window.__player)
       window.__player.setPlaylist(on ? HER_WORLD.music.tracks : SITE.music.tracks, { autoplay: animate, force: on && animate })
     if (HER_WORLD.swapImages) swapImages(on)
+    setFavicon(on)
     swapContent(on)
 
     // point lanyard at her acct in her world
@@ -1039,6 +1067,17 @@ function initHerWorld() {
     let saved = '0'; try { saved = localStorage.getItem(KEY) || '0' } catch (e) {}
     start = saved === '1'
   }
+  // tab icon follows the side: pink bunny for mine, rose paw for hers
+  function setFavicon(her) {
+    const fav = document.getElementById('fav')
+    if (!fav) return
+    const svg = (her ? PAW : BUNNY)
+      .replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ')
+      .replace(/currentColor/g, her ? '#c76d96' : '#ff8fbf')
+    fav.href = 'data:image/svg+xml,' + encodeURIComponent(svg)
+  }
+
+  setFavicon(start)
   if (start) apply(true, false)
 }
 
