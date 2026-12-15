@@ -467,46 +467,51 @@
     body.princess-mode .trk-item:hover { background: rgba(231,150,185,0.07); }
     body.princess-mode .trk-item.active { background: rgba(231,150,185,0.1); }
 
-    /* ── cleanup pass, dark side only (her world untouched) ── */
+    /* ── cleanup pass, both sides ── */
     :root { --muted: #5c5c5c; }
-    body:not(.princess-mode) .section-lbl,
-    body:not(.princess-mode) .queue-lbl,
-    body:not(.princess-mode) .vol-lbl,
-    body:not(.princess-mode) .gal-num { font-size: 9.5px; letter-spacing: 0.16em; }
-    body:not(.princess-mode) .timestamps,
-    body:not(.princess-mode) .trk-num,
-    body:not(.princess-mode) .s-handle,
-    body:not(.princess-mode) .s-status-row { font-size: 10px; }
-    body:not(.princess-mode) .gal-cap { font-size: 11px; color: var(--text); }
-    body:not(.princess-mode) .p-label { font-size: 11px; }
-    body:not(.princess-mode) .p-rule { display: none; }
-    body:not(.princess-mode) .p-header { padding: 9px 14px; }
-    body:not(.princess-mode) .trk-item { padding-top: 10px; padding-bottom: 10px; }
+    .section-lbl,
+    .queue-lbl,
+    .vol-lbl,
+    .gal-num { font-size: 9.5px; letter-spacing: 0.16em; }
+    .timestamps,
+    .trk-num,
+    .s-handle,
+    .s-status-row { font-size: 10px; }
+    .gal-cap { font-size: 11px; color: var(--text); }
+    .p-label { font-size: 11px; }
+    .p-rule { display: none; }
+    .p-header { padding: 9px 14px; }
+    .trk-item { padding-top: 10px; padding-bottom: 10px; }
 
     /* volume: short slider pushed right, so the seek bar is the obvious one */
-    body:not(.princess-mode) .vol-row { flex: 0 0 auto; margin-left: auto; }
-    body:not(.princess-mode) .vol-row .range-w { flex: none; width: 90px; }
+    .vol-row { flex: 0 0 auto; margin-left: auto; }
+    .vol-row .range-w { flex: none; width: 90px; }
 
     /* gallery: photo full width, counter / caption / arrows in one row under it */
-    body:not(.princess-mode) .gal-body { flex-direction: column; min-height: 0; }
-    body:not(.princess-mode) .gal-img-w { border-right: none; border-bottom: 1px solid var(--border); }
-    body:not(.princess-mode) .gal-img-w img { max-height: 380px; }
-    body:not(.princess-mode) .gal-side { width: auto; flex-direction: row; align-items: center; gap: 14px; padding: 10px 14px; }
-    body:not(.princess-mode) .gal-side > div:first-child { display: flex; align-items: baseline; gap: 12px; min-width: 0; }
-    body:not(.princess-mode) .gal-num { margin-bottom: 0; flex-shrink: 0; }
-    body:not(.princess-mode) .gal-nav { flex-direction: row; align-items: center; gap: 14px; flex-shrink: 0; }
+    .gal-body { flex-direction: column; min-height: 0; }
+    .gal-img-w { border-right: none; border-bottom: 1px solid var(--border); }
+    .gal-img-w img { max-height: 380px; }
+    .gal-side { width: auto; flex-direction: row; align-items: center; gap: 14px; padding: 10px 14px; }
+    .gal-side > div:first-child { display: flex; align-items: baseline; gap: 12px; min-width: 0; }
+    .gal-num { margin-bottom: 0; flex-shrink: 0; }
+    .gal-nav { flex-direction: row; align-items: center; gap: 14px; flex-shrink: 0; }
 
     /* alt accounts: let the stacked edges actually show, drop the empty gap */
-    body:not(.princess-mode) .acct-stack:not(.open) .alt-box { opacity: 0.9; filter: none; border-color: var(--border-2); }
-    body:not(.princess-mode) #discord-activity:empty { display: none; }
+    .acct-stack:not(.open) .alt-box { opacity: 0.9; filter: none; border-color: var(--border-2); }
+    #discord-activity:empty { display: none; }
+
+    /* phones: main column was shrinking to its content, fill the width */
+    @media (max-width: 700px) {
+      .main { width: 100%; }
+    }
 
     /* a bit wider sidebar so handles fit */
     @media (min-width: 701px) {
-      body:not(.princess-mode) .sidebar { width: 184px; }
+      .sidebar { width: 184px; }
     }
     /* big monitors: same look, just scaled up */
     @media (min-width: 1500px) {
-      body:not(.princess-mode) .page-wrap { zoom: 1.15; }
+      .page-wrap { zoom: 1.15; }
     }
 
     /* 9 ─ aaaa screen fix  */
