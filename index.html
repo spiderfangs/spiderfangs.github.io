@@ -12,23 +12,23 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --bg:        #0a0a0a;
-      --bg-soft:   #0d0d0d;
-      --border:    rgba(220, 220, 220, 0.07);
-      --border-2:  rgba(220, 220, 220, 0.12);
-      --dim:       #2a2a2a;
-      --muted:     #4a4a4a;
-      --soft:      #888888;
-      --text:      #c8c8c8;
-      --bright:    #ececec;
-      --glow:      rgba(230, 230, 230, 0.35);
-      --font:      'Space Grotesk', 'Inter', system-ui, sans-serif;
+      --bg: #0a0a0a;
+      --bg-soft: #0d0d0d;
+      --border: rgba(220, 220, 220, 0.07);
+      --border-2: rgba(220, 220, 220, 0.12);
+      --dim: #2a2a2a;
+      --muted: #4a4a4a;
+      --soft: #888888;
+      --text: #c8c8c8;
+      --bright: #ececec;
+      --glow: rgba(230, 230, 230, 0.35);
+      --font: 'Space Grotesk', 'Inter', system-ui, sans-serif;
       --font-mono: 'JetBrains Mono', 'IBM Plex Mono', 'Courier New', monospace;
       --font-disp: 'Fraunces', 'Space Grotesk', serif;
 
       /* dnd only. muted bc pure red goes neon on oled */
-      --blood:     #71222a;
-      --blood-txt: #a4595f;   /* readable on near black */
+      --blood: #71222a;
+      --blood-txt: #a4595f; /* readable on near black */
 
       --glow-intensity: 0.08;
     }
@@ -273,22 +273,22 @@
     }
 
     body.princess-mode {
-      --bg:        #fbf1f3;   /* ivory */
-      --bg-soft:   #fff7f9;   /* panels */
-      --border:    rgba(193, 130, 150, 0.20);
-      --border-2:  rgba(193, 130, 150, 0.34);
-      --dim:       #ecccd6;   /* dusty pink */
-      --muted:     #c08aa0;
-      --soft:      #a86f84;   /* rose */
-      --text:      #75505e;
-      --bright:    #4c303c;   /* rose brown or smt */
-      --glow:      rgba(255, 198, 220, 0.55);
-      --glow-intensity: 0.6;  /* headings glow a lil more */
-      --gold:      #d98aab;   /* not actually gold lol */
-      --rose-gold:    #d693ad;  /* soft rose */
-      --rose-gold-lt: #f4c6d8;  /* blush */
-      --pearl:        #fff6f8;  /* pearl */
-      --blush:        #f7d9e3;  /* blush */
+      --bg: #fbf1f3; /* ivory */
+      --bg-soft: #fff7f9; /* panels */
+      --border: rgba(193, 130, 150, 0.20);
+      --border-2: rgba(193, 130, 150, 0.34);
+      --dim: #ecccd6; /* dusty pink */
+      --muted: #c08aa0;
+      --soft: #a86f84; /* rose */
+      --text: #75505e;
+      --bright: #4c303c; /* rose brown or smt */
+      --glow: rgba(255, 198, 220, 0.55);
+      --glow-intensity: 0.6; /* headings glow a lil more */
+      --gold: #d98aab; /* not actually gold lol */
+      --rose-gold: #d693ad; /* soft rose */
+      --rose-gold-lt: #f4c6d8; /* blush */
+      --pearl: #fff6f8; /* pearl */
+      --blush: #f7d9e3; /* blush */
     }
 
     body.theme-transition,
@@ -542,26 +542,27 @@
 
 <script>
 // tab title
-const TAB_TITLES = ["<_<", ">_<", ">_>"]
-let _tabTitleIdx = 0
-setInterval(() => {
-  document.title = TAB_TITLES[_tabTitleIdx]
-  _tabTitleIdx = (_tabTitleIdx + 1) % TAB_TITLES.length
+var tabTitles = ["<_<", ">_<", ">_>"]
+var tabNum = 0
+setInterval(function() {
+  document.title = tabTitles[tabNum]
+  tabNum = tabNum + 1
+  if (tabNum >= tabTitles.length) tabNum = 0
 }, 3000)
 
 // my stuff
 
 const SITE = {
   user: {
-    name:          "x_x",
-    handle:        "@midnight_bite_hysteria7841",
-    avatar:        "images/endive.jpg",    // path
-    status:        "offline",              // online | idle | dnd | offline
+    name: "x_x",
+    handle: "@midnight_bite_hysteria7841",
+    avatar: "images/endive.jpg",
+    status: "offline", // online idle dnd offline
     statusVisible: false,
-    discordUserId: "1375870716691480767",  // lanyard
-    altDiscordIds: [                       // dropdown, in order. dark side only
-      "1532392432086417482",               // 2nd
-      "911073545734467654",                // 3rd
+    discordUserId: "1375870716691480767",
+    altDiscordIds: [
+      "1532392432086417482",
+      "911073545734467654",
     ],
   },
   links: [
@@ -576,20 +577,20 @@ const SITE = {
       { title: "skin", file: "audio/skin.mp3" },
       { title: "pink milk", file: "audio/pink_milk.mp3" },
       { title: "IMG_1072", file: "audio/IMG_1072.mp3" },
-      { title: "twilight",  file: "audio/twilight.mp3"  },
+      { title: "twilight", file: "audio/twilight.mp3" },
     ],
   },
   gallery: {
     title: "gallery",
     items: [
       { image: "images/grunge.jpg", caption: "", number: "01 / 04" },
-      { image: "images/adore.jpg", caption: "i love her",         number: "02 / 04" },
-      { image: "images/nosferatu.jpg", caption: "^,..,^",   number: "03 / 04" },
-      { image: "images/us.jpg", caption: "us",        number: "04 / 04" },
+      { image: "images/adore.jpg", caption: "i love her", number: "02 / 04" },
+      { image: "images/nosferatu.jpg", caption: "^,..,^", number: "03 / 04" },
+      { image: "images/us.jpg", caption: "us", number: "04 / 04" },
     ],
   },
   bottomMedia: {
-    src:   "images/bottom.mp4",   // autodetec
+    src: "images/bottom.mp4",
     label: "vespers",
   },
 }
@@ -597,31 +598,31 @@ const SITE = {
 // ░░░░░░░░  KYLIEEEEEEE  ░░░░
 
 const HER_WORLD = {
-  swapMusic:  true,
+  swapMusic: true,
   swapImages: true,
 
-  discordUserId: "855097872458055680",  // her lanyard
+  discordUserId: "855097872458055680", // her lanyard
 
-  name:         "kylie",
-  about:        "pink princess kiddo",
+  name: "kylie",
+  about: "pink princess kiddo",
   galleryTitle: "gallery",
-  hideLinks:    true,
+  hideLinks: true,
 
   music: {
     tracks: [
-      { title: "early bird",    file: "audio/her/early_bird.mp3"    },
-      { title: "clouds",        file: "audio/her/cloud.mp3"         },
-      { title: "speed trials",  file: "audio/her/speed_trials.mp3"  },
-      { title: "la mer",        file: "audio/her/la_mer.mp3"        },
+      { title: "early bird", file: "audio/her/early_bird.mp3" },
+      { title: "clouds", file: "audio/her/cloud.mp3" },
+      { title: "speed trials", file: "audio/her/speed_trials.mp3" },
+      { title: "la mer", file: "audio/her/la_mer.mp3" },
       { title: "beauty school", file: "audio/her/beauty_school.mp3" },
     ],
   },
 
   avatar: "images/her/avatar.jpg",
   gallery: [
-    { image: "images/her/03.jpg", caption: "orchids",  number: "01 / 04" },
-    { image: "images/her/02.jpg", caption: "yum",     number: "02 / 04" },
-    { image: "images/her/01.jpg", caption: "memory!!!",       number: "03 / 04" },
+    { image: "images/her/03.jpg", caption: "orchids", number: "01 / 04" },
+    { image: "images/her/02.jpg", caption: "yum", number: "02 / 04" },
+    { image: "images/her/01.jpg", caption: "memory!!!", number: "03 / 04" },
     { image: "images/her/04.jpg", caption: "i love lilies of the valley", number: "04 / 04" },
   ],
   bottomMedia: { src: "images/her/bottom.jpg", label: "bunny princess kylie" },
@@ -629,20 +630,71 @@ const HER_WORLD = {
 
 // dont touch below here
 
-const I = {
-  prev:    `<svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor"><polygon points="10,0 2,5 10,10"/><rect x="0" y="0" width="2" height="10"/></svg>`,
-  stop:    `<svg width="8" height="8" viewBox="0 0 8 8" fill="currentColor"><rect width="8" height="8"/></svg>`,
-  play:    `<svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor"><polygon points="0,0 10,5 0,10"/></svg>`,
-  pause:   `<svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor"><rect x="0" y="0" width="3" height="10"/><rect x="5" y="0" width="3" height="10"/></svg>`,
-  next:    `<svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor"><polygon points="0,0 8,5 0,10"/><rect x="8" y="0" width="2" height="10"/></svg>`,
-  arrow:   `<svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor"><polygon points="0,0 10,5 0,10"/></svg>`,
-  discord: `<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057.1 18.08.11 18.1.13 18.11a19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>`,
+// icons
+var prevIcon = '<svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor"><polygon points="10,0 2,5 10,10"/><rect x="0" y="0" width="2" height="10"/></svg>'
+var stopIcon = '<svg width="8" height="8" viewBox="0 0 8 8" fill="currentColor"><rect width="8" height="8"/></svg>'
+var playIcon = '<svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor"><polygon points="0,0 10,5 0,10"/></svg>'
+var pauseIcon = '<svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor"><rect x="0" y="0" width="3" height="10"/><rect x="5" y="0" width="3" height="10"/></svg>'
+var nextIcon = '<svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor"><polygon points="0,0 8,5 0,10"/><rect x="8" y="0" width="2" height="10"/></svg>'
+var arrowIcon = '<svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor"><polygon points="0,0 10,5 0,10"/></svg>'
+var discordIcon = '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057.1 18.08.11 18.1.13 18.11a19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>'
+
+var bars = '<div class="bars"><span></span><span></span><span></span></div>'
+
+function isVideo(src) {
+  return /\.(mp4|webm|ogg)$/i.test(src)
 }
 
 // sidebar
 function buildSidebar() {
-  const { user, links } = SITE
-  const alts = (user.altDiscordIds || []).filter(Boolean)
+  var user = SITE.user
+  var links = SITE.links
+
+  var alts = []
+  if (user.altDiscordIds) {
+    for (var i = 0; i < user.altDiscordIds.length; i++) {
+      if (user.altDiscordIds[i]) alts.push(user.altDiscordIds[i])
+    }
+  }
+
+  var altBoxes = ''
+  for (var i = 0; i < alts.length; i++) {
+    altBoxes += `
+          <div class="status-box alt-box" data-uid="${alts[i]}">
+            <div class="disc-av">${discordIcon}</div>
+            <div class="s-info">
+              <div class="s-name-row"><span class="s-name">&nbsp;</span></div>
+              <div class="s-handle"></div>
+              <div class="s-status-row">
+                <span class="s-dot s-offline"></span>
+                <span class="s-status-text s-offline">offline</span>
+              </div>
+            </div>
+          </div>`
+  }
+
+  var stackAttrs = ''
+  var caret = ''
+  if (alts.length > 0) {
+    stackAttrs = 'role="button" tabindex="0" aria-expanded="false"'
+    caret = '<span class="stack-caret">' + arrowIcon + '</span>'
+  }
+
+  var linksHtml = ''
+  if (links.length > 0) {
+    var linkBtns = ''
+    for (var i = 0; i < links.length; i++) {
+      linkBtns += '<a class="link-btn" href="' + links[i].url + '" target="_blank" rel="noopener">' + links[i].label + '</a>'
+    }
+    linksHtml = `
+      <div id="links-section">
+        <div class="section-lbl">links</div>
+        <div class="links-row">
+          ${linkBtns}
+        </div>
+      </div>`
+  }
+
   document.getElementById('sidebar').innerHTML = `
     <div class="sb-username">${user.name}</div>
     <div class="sb-avatar">
@@ -652,10 +704,10 @@ function buildSidebar() {
     <div>
       <div class="section-lbl">status</div>
       <div class="acct-stack" id="acct-stack"
-           ${alts.length ? 'role="button" tabindex="0" aria-expanded="false"' : ''}>
+           ${stackAttrs}>
         <div class="status-box" id="status-primary">
           <div class="disc-av">
-            ${I.discord}
+            ${discordIcon}
           </div>
           <div class="s-info">
             <div class="s-name-row">
@@ -667,52 +719,70 @@ function buildSidebar() {
               <span class="s-status-text s-${user.status}">${user.status}</span>
             </div>
           </div>
-          ${alts.length ? `<span class="stack-caret">${I.arrow}</span>` : ''}
+          ${caret}
         </div>
-        ${alts.map(id => `
-          <div class="status-box alt-box" data-uid="${id}">
-            <div class="disc-av">${I.discord}</div>
-            <div class="s-info">
-              <div class="s-name-row"><span class="s-name">&nbsp;</span></div>
-              <div class="s-handle"></div>
-              <div class="s-status-row">
-                <span class="s-dot s-offline"></span>
-                <span class="s-status-text s-offline">offline</span>
-              </div>
-            </div>
-          </div>`).join('')}
+        ${altBoxes}
       </div>
     </div>
     <div id="discord-activity"></div>
-    ${links.length ? `
-      <div id="links-section">
-        <div class="section-lbl">links</div>
-        <div class="links-row">
-          ${links.map(l => `<a class="link-btn" href="${l.url}" target="_blank" rel="noopener">${l.label}</a>`).join('')}
-        </div>
-      </div>` : ''}
+    ${linksHtml}
   `
+}
+
+function trackListHtml(tracks, active) {
+  var html = ''
+  for (var i = 0; i < tracks.length; i++) {
+    var cls = 'trk-item'
+    var b = ''
+    if (i == active) {
+      cls = 'trk-item active'
+      b = bars
+    }
+    html += `
+          <div class="${cls}" data-idx="${i}">
+            <span class="trk-num">${i + 1}</span>
+            <span class="trk-name">${tracks[i].title}</span>
+            ${b}
+          </div>`
+  }
+  return html
+}
+
+function dotsHtml(count) {
+  var html = ''
+  for (var i = 0; i < count; i++) {
+    var cls = 'dot'
+    if (i == 0) cls = 'dot active'
+    html += '<button class="' + cls + '" data-idx="' + i + '" aria-label="Slide ' + (i + 1) + '"></button>'
+  }
+  return html
 }
 
 // main
 function buildMain() {
-  const { tracks, defaultTrack } = SITE.music
-  const { items: gItems, title: gTitle } = SITE.gallery
-  const { src: bSrc, label: bLabel } = SITE.bottomMedia
-  const isVid = /\.(mp4|webm|ogg)$/i.test(bSrc)
+  var tracks = SITE.music.tracks
+  var first = SITE.music.defaultTrack
+  var pics = SITE.gallery.items
+  var bottom = SITE.bottomMedia
+
+  var bottomHtml = ''
+  if (isVideo(bottom.src)) {
+    bottomHtml = '<video src="' + bottom.src + '" autoplay loop muted playsinline></video>'
+  } else {
+    bottomHtml = '<img src="' + bottom.src + '" alt="media" onerror="this.style.display=\'none\'" />'
+  }
 
   document.getElementById('main').innerHTML = `
-    <!-- PLAYER -->
     <div class="panel">
       <div class="p-header"><span class="p-label">♪ now playing</span></div>
       <div class="player-body">
-        <div class="trk-title" id="trk-title">${tracks[defaultTrack].title}</div>
+        <div class="trk-title" id="trk-title">${tracks[first].title}</div>
         <div class="transport">
           <div class="t-btns">
-            <button class="c-btn" id="bp" aria-label="Prev">${I.prev}</button>
-            <button class="c-btn" id="bs" aria-label="Stop">${I.stop}</button>
-            <button class="c-btn play" id="bpl" aria-label="Play">${I.play}</button>
-            <button class="c-btn" id="bn" aria-label="Next">${I.next}</button>
+            <button class="c-btn" id="bp" aria-label="Prev">${prevIcon}</button>
+            <button class="c-btn" id="bs" aria-label="Stop">${stopIcon}</button>
+            <button class="c-btn play" id="bpl" aria-label="Play">${playIcon}</button>
+            <button class="c-btn" id="bn" aria-label="Next">${nextIcon}</button>
           </div>
           <div class="vol-row">
             <span class="vol-lbl">volume</span>
@@ -735,16 +805,10 @@ function buildMain() {
       </div>
       <div class="queue-lbl">track queue</div>
       <div id="tlist">
-        ${tracks.map((t, i) => `
-          <div class="trk-item${i===defaultTrack?' active':''}" data-idx="${i}">
-            <span class="trk-num">${i+1}</span>
-            <span class="trk-name">${t.title}</span>
-            ${i===defaultTrack?'<div class="bars"><span></span><span></span><span></span></div>':''}
-          </div>`).join('')}
+        ${trackListHtml(tracks, first)}
       </div>
     </div>
 
-    <!-- ABOUT -->
     <div class="panel">
       <div class="p-header">
         <span class="p-label">about</span>
@@ -753,39 +817,35 @@ function buildMain() {
       <div class="about-txt">${SITE.about}</div>
     </div>
 
-    <!-- GALLERY -->
     <div class="panel">
-      <div class="p-header"><span class="p-label" id="gal-title">${gTitle}</span></div>
+      <div class="p-header"><span class="p-label" id="gal-title">${SITE.gallery.title}</span></div>
       <div class="gal-body">
         <div class="gal-img-w">
-          <img id="gimg" src="${gItems[0].image}" alt="${gItems[0].caption}"
+          <img id="gimg" src="${pics[0].image}" alt="${pics[0].caption}"
                onerror="this.style.display='none';this.parentElement.innerHTML='<div class=gal-ph>✦</div>'" />
         </div>
         <div class="gal-side">
           <div>
-            <div class="gal-num" id="gnum">${gItems[0].number}</div>
-            <div class="gal-cap" id="gcap">${gItems[0].caption}</div>
+            <div class="gal-num" id="gnum">${pics[0].number}</div>
+            <div class="gal-cap" id="gcap">${pics[0].caption}</div>
           </div>
           <div class="gal-nav">
             <div class="dots" id="gdots">
-              ${gItems.map((_,i)=>`<button class="dot${i===0?' active':''}" data-idx="${i}" aria-label="Slide ${i+1}"></button>`).join('')}
+              ${dotsHtml(pics.length)}
             </div>
             <div class="arr-btns">
-              <button class="arr-btn prev" id="gprev" aria-label="Prev">${I.arrow}</button>
-              <button class="arr-btn" id="gnext" aria-label="Next">${I.arrow}</button>
+              <button class="arr-btn prev" id="gprev" aria-label="Prev">${arrowIcon}</button>
+              <button class="arr-btn" id="gnext" aria-label="Next">${arrowIcon}</button>
             </div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- BOTTOM MEDIA -->
     <div class="panel">
-      <div class="p-header"><span class="p-label" id="bottom-label">${bLabel}</span></div>
+      <div class="p-header"><span class="p-label" id="bottom-label">${bottom.label}</span></div>
       <div class="media-w">
-        ${isVid
-          ? `<video src="${bSrc}" autoplay loop muted playsinline></video>`
-          : `<img src="${bSrc}" alt="media" onerror="this.style.display='none'" />`}
+        ${bottomHtml}
         <div class="media-grain"></div>
       </div>
     </div>
@@ -793,308 +853,453 @@ function buildMain() {
 }
 
 // player
-const VOL_KEY = 'biolink_vol'
+
 // storage throws if site data is blocked dont let it kill everything
-const lsGet = k => { try { return localStorage.getItem(k) } catch (e) { return null } }
-const lsSet = (k, v) => { try { localStorage.setItem(k, v) } catch (e) {} }
+function getSaved(key) {
+  try {
+    return localStorage.getItem(key)
+  } catch (e) {
+    return null
+  }
+}
+
+function save(key, value) {
+  try {
+    localStorage.setItem(key, value)
+  } catch (e) {}
+}
+
+function formatTime(secs) {
+  if (!isFinite(secs)) return '0:00'
+  var m = Math.floor(secs / 60)
+  var s = Math.floor(secs % 60)
+  if (s < 10) s = '0' + s
+  return m + ':' + s
+}
 
 function initPlayer() {
-  let tracks = SITE.music.tracks
-  let cur = SITE.music.defaultTrack
-  let playing = false
+  var tracks = SITE.music.tracks
+  var cur = SITE.music.defaultTrack
+  var playing = false
 
-  const audio = new Audio()
+  var audio = new Audio()
   window.__playerAudio = audio
   audio.src = tracks[cur].file
   audio.preload = 'metadata'
 
-  const saved = parseFloat(lsGet(VOL_KEY) || '0.5')
-  audio.volume = saved
+  var vol = parseFloat(getSaved('biolink_vol') || '0.5')
+  audio.volume = vol
 
-  const $  = id => document.getElementById(id)
-  const bp  = $('bp'), bs = $('bs'), bpl = $('bpl'), bn = $('bn')
-  const vs  = $('vs'), ps = $('ps'), vf = $('vf'), pf = $('pf')
-  const tc  = $('tc'), tt = $('tt')
-  const tit = $('trk-title'), tlist = $('tlist')
+  var prevBtn = document.getElementById('bp')
+  var stopBtn = document.getElementById('bs')
+  var playBtn = document.getElementById('bpl')
+  var nextBtn = document.getElementById('bn')
+  var volSlider = document.getElementById('vs')
+  var volFill = document.getElementById('vf')
+  var seek = document.getElementById('ps')
+  var seekFill = document.getElementById('pf')
+  var curTime = document.getElementById('tc')
+  var totalTime = document.getElementById('tt')
+  var title = document.getElementById('trk-title')
+  var list = document.getElementById('tlist')
 
-  vs.value = saved
-  vf.style.width = (saved * 100) + '%'
+  volSlider.value = vol
+  volFill.style.width = (vol * 100) + '%'
 
-  const fmt = s => isFinite(s) ? `${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}` : '0:00'
-
-  function updateUI() {
-    tit.textContent = tracks[cur].title
-    tlist.querySelectorAll('.trk-item').forEach((el, i) => {
-      el.classList.toggle('active', i === cur)
-      const b = el.querySelector('.bars')
-      if (i === cur && !b) { const d=document.createElement('div'); d.className='bars'; d.innerHTML='<span></span><span></span><span></span>'; el.appendChild(d) }
-      else if (i !== cur && b) b.remove()
-    })
-  }
-
-  function setIcon() { bpl.innerHTML = playing ? I.pause : I.play }
-
-  function load(idx, ap) {
-    cur = idx; audio.src = tracks[idx].file; audio.load(); updateUI()
-    if (ap) audio.play().then(()=>{playing=true;setIcon()}).catch(()=>{})
-  }
-
-  async function toggle() {
-    if (playing) audio.pause()
-    else await audio.play().catch(()=>{})
-  }
-
-  audio.addEventListener('play',  () => { playing = true;  setIcon() })
-  audio.addEventListener('pause', () => { playing = false; setIcon() })
-  audio.addEventListener('ended', () => load((cur+1) % tracks.length, true))
-  audio.addEventListener('loadedmetadata', () => { tt.textContent = fmt(audio.duration) })
-  audio.addEventListener('timeupdate', () => {
-    if (!audio.duration) return
-    const p = audio.currentTime / audio.duration
-    tc.textContent = fmt(audio.currentTime)
-    ps.value = p; pf.style.width = (p*100)+'%'
-  })
-
-  bpl.addEventListener('click', () => { toggle() })
-  bs.addEventListener('click', () => audio.pause())
-  bp.addEventListener('click', () => load((cur-1+tracks.length)%tracks.length, playing))
-  bn.addEventListener('click', () => load((cur+1)%tracks.length, playing))
-
-  ps.addEventListener('input', () => { if(audio.duration) audio.currentTime=ps.value*audio.duration; pf.style.width=(ps.value*100)+'%' })
-  vs.addEventListener('input', () => { const v=parseFloat(vs.value); audio.volume=v; vf.style.width=(v*100)+'%'; lsSet(VOL_KEY,v) })
-
-  tlist.addEventListener('click', e => {
-    const it = e.target.closest('.trk-item')
-    if (!it) return
-    const idx = parseInt(it.dataset.idx)
-    if (idx === cur) toggle(); else load(idx, true)
-  })
-
-  function setPlaylist(newTracks, opts = {}) {
-    if (!newTracks || !newTracks.length) return
-    const wasPlaying = playing
-    tracks = newTracks
-    cur = 0
-    tlist.innerHTML = tracks.map((t, i) => `
-      <div class="trk-item${i===cur?' active':''}" data-idx="${i}">
-        <span class="trk-num">${i+1}</span>
-        <span class="trk-name">${t.title}</span>
-        ${i===cur?'<div class="bars"><span></span><span></span><span></span></div>':''}
-      </div>`).join('')
-    audio.src = tracks[cur].file
-    audio.preload = 'auto'   // grab it early so it plays w/o a prior visit
-    audio.load()
-    tit.textContent = tracks[cur].title
-    // autoplay in her world, or if it was already going
-    if (opts.autoplay && (opts.force || wasPlaying)) {
-      const tryPlay = () => audio.play().then(()=>{playing=true;setIcon()}).catch(()=>{})
-      if (audio.readyState >= 2) tryPlay()
-      else audio.addEventListener('canplay', tryPlay, { once: true })
+  function updateList() {
+    title.textContent = tracks[cur].title
+    var items = list.querySelectorAll('.trk-item')
+    for (var i = 0; i < items.length; i++) {
+      var b = items[i].querySelector('.bars')
+      if (i == cur) {
+        items[i].classList.add('active')
+        if (!b) {
+          var d = document.createElement('div')
+          d.className = 'bars'
+          d.innerHTML = '<span></span><span></span><span></span>'
+          items[i].appendChild(d)
+        }
+      } else {
+        items[i].classList.remove('active')
+        if (b) b.remove()
+      }
     }
   }
-  window.__player = { setPlaylist }
 
-  document.addEventListener('keydown', e => {
-    if (e.target !== document.body) return
-    if (e.code === 'Space') { e.preventDefault(); toggle() }
-    if (e.code === 'ArrowRight') load((cur+1)%tracks.length, playing)
-    if (e.code === 'ArrowLeft')  load((cur-1+tracks.length)%tracks.length, playing)
+  function setIcon() {
+    if (playing) playBtn.innerHTML = pauseIcon
+    else playBtn.innerHTML = playIcon
+  }
 
+  function startPlaying() {
+    audio.play().then(function() {
+      playing = true
+      setIcon()
+    }).catch(function() {})
+  }
+
+  function load(idx, autoplay) {
+    cur = idx
+    audio.src = tracks[idx].file
+    audio.load()
+    updateList()
+    if (autoplay) startPlaying()
+  }
+
+  function toggle() {
+    if (playing) audio.pause()
+    else audio.play().catch(function() {})
+  }
+
+  function nextTrack() {
+    load((cur + 1) % tracks.length, playing)
+  }
+
+  function prevTrack() {
+    load((cur - 1 + tracks.length) % tracks.length, playing)
+  }
+
+  audio.addEventListener('play', function() {
+    playing = true
+    setIcon()
+  })
+  audio.addEventListener('pause', function() {
+    playing = false
+    setIcon()
+  })
+  audio.addEventListener('ended', function() {
+    load((cur + 1) % tracks.length, true)
+  })
+  audio.addEventListener('loadedmetadata', function() {
+    totalTime.textContent = formatTime(audio.duration)
+  })
+  audio.addEventListener('timeupdate', function() {
+    if (!audio.duration) return
+    var p = audio.currentTime / audio.duration
+    curTime.textContent = formatTime(audio.currentTime)
+    seek.value = p
+    seekFill.style.width = (p * 100) + '%'
+  })
+
+  playBtn.addEventListener('click', toggle)
+  stopBtn.addEventListener('click', function() { audio.pause() })
+  prevBtn.addEventListener('click', prevTrack)
+  nextBtn.addEventListener('click', nextTrack)
+
+  seek.addEventListener('input', function() {
+    if (audio.duration) audio.currentTime = seek.value * audio.duration
+    seekFill.style.width = (seek.value * 100) + '%'
+  })
+
+  volSlider.addEventListener('input', function() {
+    var v = parseFloat(volSlider.value)
+    audio.volume = v
+    volFill.style.width = (v * 100) + '%'
+    save('biolink_vol', v)
+  })
+
+  list.addEventListener('click', function(e) {
+    var item = e.target.closest('.trk-item')
+    if (!item) return
+    var idx = parseInt(item.dataset.idx)
+    if (idx == cur) toggle()
+    else load(idx, true)
+  })
+
+  // used when switching sides
+  function setPlaylist(newTracks, opts) {
+    if (!newTracks || newTracks.length == 0) return
+    if (!opts) opts = {}
+    var wasPlaying = playing
+    tracks = newTracks
+    cur = 0
+    list.innerHTML = trackListHtml(tracks, 0)
+    audio.src = tracks[0].file
+    audio.preload = 'auto'
+    audio.load()
+    title.textContent = tracks[0].title
+
+    if (opts.autoplay && (opts.force || wasPlaying)) {
+      if (audio.readyState >= 2) startPlaying()
+      else audio.addEventListener('canplay', startPlaying, { once: true })
+    }
+  }
+  window.__player = { setPlaylist: setPlaylist }
+
+  document.addEventListener('keydown', function(e) {
+    if (e.target != document.body) return
+    if (e.code == 'Space') {
+      e.preventDefault()
+      toggle()
+    }
+    if (e.code == 'ArrowRight') nextTrack()
+    if (e.code == 'ArrowLeft') prevTrack()
   })
 }
 
 // gallery
 function initGallery() {
-  let items = SITE.gallery.items
-  const FADE = 600        // keep in sync w the css
-  const AUTO = 6000
-  let cur = 0, pending = null, fadeTimer = null, autoTimer = null
-  const img   = document.getElementById('gimg')
-  const gnum  = document.getElementById('gnum')
-  const gcap  = document.getElementById('gcap')
-  const gdots = document.getElementById('gdots')
-  const gprev = document.getElementById('gprev')
-  const gnext = document.getElementById('gnext')
+  var items = SITE.gallery.items
+  var fadeTime = 600 // same as the css
+  var cur = 0
+  var pending = null
+  var fadeTimer = null
+  var autoTimer = null
 
-  const norm = i => ((i % items.length) + items.length) % items.length
-  // where its headed, not where it is
-  const target = () => (pending === null ? cur : pending)
+  var img = document.getElementById('gimg')
+  var num = document.getElementById('gnum')
+  var cap = document.getElementById('gcap')
+  var dots = document.getElementById('gdots')
 
-  const setFade = on => {
-    img.classList.toggle('fade', on)
-    gnum.classList.toggle('fade', on)
-    gcap.classList.toggle('fade', on)
+  function wrap(i) {
+    return ((i % items.length) + items.length) % items.length
   }
 
-  function render(idx) {
+  // where its going not where it is
+  function target() {
+    if (pending === null) return cur
+    return pending
+  }
+
+  function setFade(on) {
+    img.classList.toggle('fade', on)
+    num.classList.toggle('fade', on)
+    cap.classList.toggle('fade', on)
+  }
+
+  function show(idx) {
     cur = idx
     img.src = items[cur].image
-    gnum.textContent = items[cur].number
-    gcap.textContent = items[cur].caption
-    gdots.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === cur))
+    num.textContent = items[cur].number
+    cap.textContent = items[cur].caption
+    var allDots = dots.querySelectorAll('.dot')
+    for (var i = 0; i < allDots.length; i++) {
+      allDots[i].classList.toggle('active', i == cur)
+    }
   }
 
-  function goTo(idx, fromAuto) {
-    const next = norm(idx)
-    if (!fromAuto) restartAuto()          // clicking resets the clock
-    if (fadeTimer) { pending = next; return }  // mid fade — retarget, dont drop it
-    if (next === cur) return
+  function goTo(idx, auto) {
+    var next = wrap(idx)
+    if (!auto) restartAuto()
+    if (fadeTimer) {
+      pending = next
+      return
+    }
+    if (next == cur) return
     pending = next
     setFade(true)
-    fadeTimer = setTimeout(() => {
-      render(pending)
+    fadeTimer = setTimeout(function() {
+      show(pending)
       setFade(false)
-      fadeTimer = null; pending = null
-    }, FADE)
+      fadeTimer = null
+      pending = null
+    }, fadeTime)
   }
 
   function restartAuto() {
     clearInterval(autoTimer)
-    autoTimer = setInterval(() => goTo(target() + 1, true), AUTO)
+    autoTimer = setInterval(function() {
+      goTo(target() + 1, true)
+    }, 6000)
   }
 
-  gprev.addEventListener('click', () => goTo(target() - 1))
-  gnext.addEventListener('click', () => goTo(target() + 1))
-  gdots.addEventListener('click', e => { const d=e.target.closest('.dot'); if(d) goTo(parseInt(d.dataset.idx)) })
+  document.getElementById('gprev').addEventListener('click', function() {
+    goTo(target() - 1)
+  })
+  document.getElementById('gnext').addEventListener('click', function() {
+    goTo(target() + 1)
+  })
+  dots.addEventListener('click', function(e) {
+    var d = e.target.closest('.dot')
+    if (d) goTo(parseInt(d.dataset.idx))
+  })
   restartAuto()
 
   // swap gallery pics for her world
   window.__gallery = {
-    setItems(newItems) {
-      if (!newItems || !newItems.length) return
-      // kill anything mid fade
-      clearTimeout(fadeTimer); fadeTimer = null; pending = null
+    setItems: function(newItems) {
+      if (!newItems || newItems.length == 0) return
+      clearTimeout(fadeTimer)
+      fadeTimer = null
+      pending = null
       setFade(false)
-      items = newItems; cur = 0
+      items = newItems
+      cur = 0
       img.style.display = ''
       img.src = items[0].image
-      gnum.textContent = items[0].number
-      gcap.textContent = items[0].caption
-      gdots.innerHTML = items.map((_, i) =>
-        `<button class="dot${i===0?' active':''}" data-idx="${i}" aria-label="Slide ${i+1}"></button>`).join('')
+      num.textContent = items[0].number
+      cap.textContent = items[0].caption
+      dots.innerHTML = dotsHtml(items.length)
       restartAuto()
     }
   }
 }
 
+// bunny from dark crown from pink
+var BUNNY = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><defs><mask id="bunny-ear-mask"><rect width="24" height="24" fill="#fff"/><circle cx="12" cy="15.5" r="5.6" fill="#000"/></mask></defs><g mask="url(#bunny-ear-mask)"><g transform="translate(9.6 11) rotate(-9)"><path d="M-1.1 0C-2.1-2.6-2.2-6.2-1.5-8-1.1-9.1 1.1-9.1 1.5-8 2.2-6.2 2.1-2.6 1.1 0"/><path d="M0-2.4V-6.9" stroke-width="1" opacity=".7"/></g><path d="M13.3 10.5C13.1 8.3 13.4 6.3 14.3 5.1 15.2 3.9 16.9 3.6 18.6 4.3 19.8 4.8 19.9 6 18.9 6.5 17.7 7.1 16.5 7.2 15.7 8 15.1 8.7 15 9.8 15.2 10.6"/></g><circle cx="12" cy="15.5" r="5.6"/><circle cx="10" cy="15" r=".65" fill="currentColor" stroke="none"/><circle cx="14" cy="15" r=".65" fill="currentColor" stroke="none"/><path d="M11.4 16.4h1.2l-.6.65z" fill="currentColor" stroke-width=".6"/><path d="M12 17.05c-.2.6-.8.8-1.3.5M12 17.05c.2.6.8.8 1.3.5" stroke-width="1"/><ellipse cx="8.6" cy="16.9" rx="1" ry=".55" fill="currentColor" stroke="none" opacity=".4"/><ellipse cx="15.4" cy="16.9" rx="1" ry=".55" fill="currentColor" stroke="none" opacity=".4"/></svg>`
+var PAW = `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 11.2c-1.9 0-3.2 1.5-4.3 3.3-.9 1.4-2.4 2.4-2.6 4.2-.2 1.7 1 3 2.7 3 1.5 0 2.6-.7 4.2-.7s2.7.7 4.2.7c1.7 0 2.9-1.3 2.7-3-.2-1.8-1.7-2.8-2.6-4.2-1.1-1.8-2.4-3.3-4.3-3.3z"/><ellipse cx="9.1" cy="5.4" rx="2.1" ry="2.8" transform="rotate(-10 9.1 5.4)"/><ellipse cx="14.9" cy="5.4" rx="2.1" ry="2.8" transform="rotate(10 14.9 5.4)"/><ellipse cx="4.5" cy="10.4" rx="1.9" ry="2.5" transform="rotate(-28 4.5 10.4)"/><ellipse cx="19.5" cy="10.4" rx="1.9" ry="2.5" transform="rotate(28 19.5 10.4)"/></svg>`
+
+// paw for me bunny for her
+function setFavicon(her) {
+  var fav = document.getElementById('fav')
+  if (!fav) return
+  var svg = PAW
+  var color = '#111'
+  if (her) {
+    svg = BUNNY
+    color = '#ff8fbf'
+  }
+  svg = svg.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ')
+  svg = svg.replace(/currentColor/g, color)
+  fav.href = 'data:image/svg+xml,' + encodeURIComponent(svg)
+}
+
+// grah grah boom
+function swapImages(her) {
+  var av = document.querySelector('.sb-avatar img')
+  if (av) {
+    if (her) av.src = HER_WORLD.avatar
+    else av.src = SITE.user.avatar
+  }
+
+  if (window.__gallery) {
+    if (her) window.__gallery.setItems(HER_WORLD.gallery)
+    else window.__gallery.setItems(SITE.gallery.items)
+  }
+
+  // video or img, gotta make a new one cant just change the src
+  var box = document.querySelector('.media-w')
+  if (!box) return
+  var media = SITE.bottomMedia
+  if (her) media = HER_WORLD.bottomMedia
+  var old = box.querySelector('img, video')
+  var el
+  if (isVideo(media.src)) {
+    el = document.createElement('video')
+    el.autoplay = true
+    el.loop = true
+    el.muted = true
+    el.playsInline = true
+    el.setAttribute('muted', '')
+    el.setAttribute('playsinline', '')
+  } else {
+    el = document.createElement('img')
+    el.alt = 'media'
+    el.onerror = function() { this.style.display = 'none' }
+  }
+  el.src = media.src
+  if (old) old.replaceWith(el)
+  else box.prepend(el)
+}
+
+function setText(id, text) {
+  var el = document.getElementById(id)
+  if (el) el.textContent = text
+}
+
+// swap the text for her world
+function swapText(her) {
+  var name = document.querySelector('.sb-username')
+  var about = document.querySelector('.about-txt')
+  if (her) {
+    if (name) name.textContent = HER_WORLD.name
+    if (about) about.textContent = HER_WORLD.about
+    setText('gal-title', HER_WORLD.galleryTitle)
+    setText('bottom-label', HER_WORLD.bottomMedia.label)
+  } else {
+    if (name) name.textContent = SITE.user.name
+    if (about) about.textContent = SITE.about
+    setText('gal-title', SITE.gallery.title)
+    setText('bottom-label', SITE.bottomMedia.label)
+  }
+
+  var links = document.getElementById('links-section')
+  if (links) {
+    if (her && HER_WORLD.hideLinks) links.style.display = 'none'
+    else links.style.display = ''
+  }
+}
+
+var herSide = false
+
+function setSide(her, animate) {
+  herSide = her
+  var bunny = document.getElementById('her-bunny')
+
+  if (animate) {
+    document.body.classList.add('theme-transition')
+    setTimeout(function() {
+      document.body.classList.remove('theme-transition')
+    }, 1500)
+  }
+
+  if (her) {
+    document.body.classList.add('princess-mode')
+    bunny.innerHTML = PAW
+    bunny.setAttribute('aria-pressed', 'true')
+    bunny.setAttribute('aria-label', 'Return to the dark world')
+  } else {
+    document.body.classList.remove('princess-mode')
+    bunny.innerHTML = BUNNY
+    bunny.setAttribute('aria-pressed', 'false')
+    bunny.setAttribute('aria-label', 'Enter her world')
+  }
+
+  if (HER_WORLD.swapMusic && window.__player) {
+    var tracks = SITE.music.tracks
+    if (her) tracks = HER_WORLD.music.tracks
+    window.__player.setPlaylist(tracks, { autoplay: animate, force: her && animate })
+  }
+  if (HER_WORLD.swapImages) swapImages(her)
+  setFavicon(her)
+  swapText(her)
+
+  // her lanyard on her side
+  if (her) setDiscordId(HER_WORLD.discordUserId)
+  else setDiscordId(SITE.user.discordUserId)
+
+  if (her) save('her_world', '1')
+  else save('her_world', '0')
+}
+
 function initHerWorld() {
-  const body  = document.body
-  const bunny = document.getElementById('her-bunny')
+  var bunny = document.getElementById('her-bunny')
   if (!bunny) return
-  const KEY = 'her_world'
-
-  // bunny from dark crown from pink
-  const BUNNY = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><defs><mask id="bunny-ear-mask"><rect width="24" height="24" fill="#fff"/><circle cx="12" cy="15.5" r="5.6" fill="#000"/></mask></defs><g mask="url(#bunny-ear-mask)"><g transform="translate(9.6 11) rotate(-9)"><path d="M-1.1 0C-2.1-2.6-2.2-6.2-1.5-8-1.1-9.1 1.1-9.1 1.5-8 2.2-6.2 2.1-2.6 1.1 0"/><path d="M0-2.4V-6.9" stroke-width="1" opacity=".7"/></g><path d="M13.3 10.5C13.1 8.3 13.4 6.3 14.3 5.1 15.2 3.9 16.9 3.6 18.6 4.3 19.8 4.8 19.9 6 18.9 6.5 17.7 7.1 16.5 7.2 15.7 8 15.1 8.7 15 9.8 15.2 10.6"/></g><circle cx="12" cy="15.5" r="5.6"/><circle cx="10" cy="15" r=".65" fill="currentColor" stroke="none"/><circle cx="14" cy="15" r=".65" fill="currentColor" stroke="none"/><path d="M11.4 16.4h1.2l-.6.65z" fill="currentColor" stroke-width=".6"/><path d="M12 17.05c-.2.6-.8.8-1.3.5M12 17.05c.2.6.8.8 1.3.5" stroke-width="1"/><ellipse cx="8.6" cy="16.9" rx="1" ry=".55" fill="currentColor" stroke="none" opacity=".4"/><ellipse cx="15.4" cy="16.9" rx="1" ry=".55" fill="currentColor" stroke="none" opacity=".4"/></svg>`
-  const PAW = `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 11.2c-1.9 0-3.2 1.5-4.3 3.3-.9 1.4-2.4 2.4-2.6 4.2-.2 1.7 1 3 2.7 3 1.5 0 2.6-.7 4.2-.7s2.7.7 4.2.7c1.7 0 2.9-1.3 2.7-3-.2-1.8-1.7-2.8-2.6-4.2-1.1-1.8-2.4-3.3-4.3-3.3z"/><ellipse cx="9.1" cy="5.4" rx="2.1" ry="2.8" transform="rotate(-10 9.1 5.4)"/><ellipse cx="14.9" cy="5.4" rx="2.1" ry="2.8" transform="rotate(10 14.9 5.4)"/><ellipse cx="4.5" cy="10.4" rx="1.9" ry="2.5" transform="rotate(-28 4.5 10.4)"/><ellipse cx="19.5" cy="10.4" rx="1.9" ry="2.5" transform="rotate(28 19.5 10.4)"/></svg>`
-
-  // grah grah boom
-  function swapImages(on) {
-    const av = document.querySelector('.sb-avatar img')
-    if (av) av.src = on ? HER_WORLD.avatar : SITE.user.avatar
-    if (window.__gallery) window.__gallery.setItems(on ? HER_WORLD.gallery : SITE.gallery.items)
-    // video vs img — rebuild it, cant just swap .src
-    const mediaW = document.querySelector('.media-w')
-    if (mediaW) {
-      const conf  = on ? HER_WORLD.bottomMedia : SITE.bottomMedia
-      const isVid = /\.(mp4|webm|ogg)$/i.test(conf.src)
-      const old   = mediaW.querySelector('img, video')
-      let el
-      if (isVid) {
-        el = document.createElement('video')
-        el.autoplay = true; el.loop = true; el.muted = true; el.playsInline = true
-        el.setAttribute('muted', ''); el.setAttribute('playsinline', '')
-      } else {
-        el = document.createElement('img')
-        el.alt = 'media'
-        el.onerror = function () { this.style.display = 'none' }
-      }
-      el.src = conf.src
-      if (old) old.replaceWith(el)
-      else mediaW.prepend(el)
-    }
-  }
-
-  // swap the text for her world
-  function swapContent(on) {
-    const uname = document.querySelector('.sb-username')
-    if (uname) uname.textContent = on ? HER_WORLD.name : SITE.user.name
-    const about = document.querySelector('.about-txt')
-    if (about) about.textContent = on ? HER_WORLD.about : SITE.about
-    const galTitle = document.getElementById('gal-title')
-    if (galTitle) galTitle.textContent = on ? HER_WORLD.galleryTitle : SITE.gallery.title
-    const bLabel = document.getElementById('bottom-label')
-    if (bLabel) bLabel.textContent = on ? HER_WORLD.bottomMedia.label : SITE.bottomMedia.label
-    const linksSection = document.getElementById('links-section')
-    if (linksSection) linksSection.style.display = (on && HER_WORLD.hideLinks) ? 'none' : ''
-  }
-
-  // revert or apply
-  let on = false
-  function apply(next, animate) {
-    on = next
-    if (animate) {
-      body.classList.add('theme-transition')
-      setTimeout(() => body.classList.remove('theme-transition'), 1500)
-    }
-    body.classList.toggle('princess-mode', on)
-    bunny.innerHTML = on ? PAW : BUNNY
-    bunny.setAttribute('aria-pressed', String(on))
-    bunny.setAttribute('aria-label', on ? 'Return to the dark world' : 'Enter her world')
-
-    if (HER_WORLD.swapMusic && window.__player)
-      window.__player.setPlaylist(on ? HER_WORLD.music.tracks : SITE.music.tracks, { autoplay: animate, force: on && animate })
-    if (HER_WORLD.swapImages) swapImages(on)
-    setFavicon(on)
-    swapContent(on)
-
-    // point lanyard at her acct in her world
-    setDiscordPresenceId(on ? HER_WORLD.discordUserId : SITE.user.discordUserId)
-
-    try { localStorage.setItem(KEY, on ? '1' : '0') } catch (e) {}
-  }
 
   bunny.innerHTML = BUNNY
-  bunny.addEventListener('click', () => apply(!on, true))
+  bunny.addEventListener('click', function() {
+    setSide(!herSide, true)
+  })
 
   // ?her / ?me first then the domain then whatever was saved
-  const params = new URLSearchParams(location.search)
-  const host   = location.hostname.replace(/^www\./, '')
-  let start
-  if (params.has('her'))             start = true
-  else if (params.has('me'))         start = false
-  else if (host === 'girlfie.org')   start = true
-  else if (host === 'boyfie.org')    start = false
-  else {
-    let saved = '0'; try { saved = localStorage.getItem(KEY) || '0' } catch (e) {}
-    start = saved === '1'
-  }
-  // paw for me bunny for her
-  function setFavicon(her) {
-    const fav = document.getElementById('fav')
-    if (!fav) return
-    const svg = (her ? BUNNY : PAW)
-      .replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ')
-      .replace(/currentColor/g, her ? '#ff8fbf' : '#111')
-    fav.href = 'data:image/svg+xml,' + encodeURIComponent(svg)
-  }
+  var params = new URLSearchParams(location.search)
+  var host = location.hostname.replace(/^www\./, '')
+  var start = false
+  if (params.has('her')) start = true
+  else if (params.has('me')) start = false
+  else if (host == 'girlfie.org') start = true
+  else if (host == 'boyfie.org') start = false
+  else start = getSaved('her_world') == '1'
 
   setFavicon(start)
 
-  const introName = start ? HER_WORLD.name : SITE.user.name
-  const introText = document.querySelector('.intro-text')
-  if (introText) introText.textContent = introName
-  document.getElementById('intro')?.setAttribute('aria-label', introName)
-  document.title = introName
+  var name = SITE.user.name
+  if (start) name = HER_WORLD.name
+  var introText = document.querySelector('.intro-text')
+  if (introText) introText.textContent = name
+  var intro = document.getElementById('intro')
+  if (intro) intro.setAttribute('aria-label', name)
+  document.title = name
 
-  if (start) apply(true, false)
+  if (start) setSide(true, false)
 }
 
-// which discord lanyard shows, up here so initHerWorld can flip it
-let _activeDiscordId = SITE.user.discordUserId
-function setDiscordPresenceId(id) {
-  if (!id || id === _activeDiscordId) return
-  _activeDiscordId = id
-  fetchDiscordPresence()   // refresh the widget immediately, no reload
+// which discord lanyard shows
+var discordId = SITE.user.discordUserId
+function setDiscordId(id) {
+  if (!id || id == discordId) return
+  discordId = id
+  fetchDiscordPresence()
 }
 
 // boot
@@ -1107,65 +1312,104 @@ initHerWorld()
 // lanyard shit
 console.log("Lanyard script running")
 
-const ACT_TYPE_LABELS = { 0: 'Playing', 1: 'Streaming', 2: 'Listening to', 3: 'Watching' }
-let _activityTimer = null
+var activityTimer = null
 
-function resolveActivityImage(asset, appId) {
+function activityImage(asset, appId) {
   if (!asset) return null
-  if (asset.startsWith('spotify:')) return 'https://i.scdn.co/image/' + asset.slice(8)
-  if (asset.startsWith('mp:'))      return 'https://media.discordapp.net/' + asset.slice(3)
-  return `https://cdn.discordapp.com/app-assets/${appId}/${asset}.png`
+  if (asset.indexOf('spotify:') == 0) return 'https://i.scdn.co/image/' + asset.slice(8)
+  if (asset.indexOf('mp:') == 0) return 'https://media.discordapp.net/' + asset.slice(3)
+  return 'https://cdn.discordapp.com/app-assets/' + appId + '/' + asset + '.png'
 }
 
-function fmtElapsed(ms) {
+function twoDigits(n) {
+  if (n < 10) return '0' + n
+  return '' + n
+}
+
+function elapsed(ms) {
   if (ms < 0) ms = 0
-  const s = Math.floor(ms / 1000)
-  const hh = Math.floor(s / 3600), mm = Math.floor((s % 3600) / 60), ss = s % 60
-  const pad = n => String(n).padStart(2, '0')
-  return hh > 0 ? `${hh}:${pad(mm)}:${pad(ss)}` : `${pad(mm)}:${pad(ss)}`
+  var s = Math.floor(ms / 1000)
+  var h = Math.floor(s / 3600)
+  var m = Math.floor((s % 3600) / 60)
+  var sec = s % 60
+  if (h > 0) return h + ':' + twoDigits(m) + ':' + twoDigits(sec)
+  return twoDigits(m) + ':' + twoDigits(sec)
 }
 
-function escHtml(s) {
-  return String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]))
+// so names n stuff from discord cant break the page
+function clean(s) {
+  return String(s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;')
 }
 
-function renderActivity(activity) {
-  const host = document.getElementById('discord-activity')
-  if (!host) return
-  if (_activityTimer) { clearInterval(_activityTimer); _activityTimer = null }
-  if (!activity) { host.innerHTML = ''; return }
+function showActivity(act) {
+  var box = document.getElementById('discord-activity')
+  if (!box) return
+  if (activityTimer) {
+    clearInterval(activityTimer)
+    activityTimer = null
+  }
+  if (!act) {
+    box.innerHTML = ''
+    return
+  }
 
-  const label = ACT_TYPE_LABELS[activity.type] || 'activity'
-  const imgSrc = activity.assets && activity.assets.large_image
-    ? resolveActivityImage(activity.assets.large_image, activity.application_id)
-    : null
-  const smallImgSrc = activity.assets && activity.assets.small_image
-    ? resolveActivityImage(activity.assets.small_image, activity.application_id)
-    : null
-  const start = activity.timestamps && activity.timestamps.start
+  var label = 'activity'
+  if (act.type == 0) label = 'Playing'
+  if (act.type == 1) label = 'Streaming'
+  if (act.type == 2) label = 'Listening to'
+  if (act.type == 3) label = 'Watching'
 
-  host.innerHTML = `
-    <div class="section-lbl">${escHtml(label)}</div>
-    <div class="status-box" style="align-items:flex-start;padding:11px 12px">
-      ${imgSrc ? `
+  var bigImg = null
+  var smallImg = null
+  if (act.assets && act.assets.large_image) bigImg = activityImage(act.assets.large_image, act.application_id)
+  if (act.assets && act.assets.small_image) smallImg = activityImage(act.assets.small_image, act.application_id)
+  var start = act.timestamps && act.timestamps.start
+
+  var art = ''
+  if (bigImg) {
+    var small = ''
+    if (smallImg) small = '<img class="act-art-sm" src="' + smallImg + '" alt="" onerror="this.remove()" />'
+    art = `
         <div class="act-art">
-          <img src="${imgSrc}" alt="" onerror="this.parentElement.style.display='none'" />
-          ${smallImgSrc ? `<img class="act-art-sm" src="${smallImgSrc}" alt="" onerror="this.remove()" />` : ''}
-        </div>` : ''}
+          <img src="${bigImg}" alt="" onerror="this.parentElement.style.display='none'" />
+          ${small}
+        </div>`
+  }
+
+  var details = ''
+  if (act.details) details = '<div class="s-handle" style="white-space:normal;font-size:9.5px;color:var(--soft);margin-top:3px">' + clean(act.details) + '</div>'
+  var state = ''
+  if (act.state) state = '<div class="s-handle" style="white-space:normal;font-size:9.5px;margin-top:2px">' + clean(act.state) + '</div>'
+  var time = ''
+  if (start) time = '<div class="s-handle" id="act-elapsed" style="margin-top:4px">' + elapsed(Date.now() - start) + ' elapsed</div>'
+
+  box.innerHTML = `
+    <div class="section-lbl">${clean(label)}</div>
+    <div class="status-box" style="align-items:flex-start;padding:11px 12px">
+      ${art}
       <div class="s-info" style="min-width:0;flex:1">
-        <div class="s-name" style="font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escHtml(activity.name || '')}</div>
-        ${activity.details ? `<div class="s-handle" style="white-space:normal;font-size:9.5px;color:var(--soft);margin-top:3px">${escHtml(activity.details)}</div>` : ''}
-        ${activity.state ? `<div class="s-handle" style="white-space:normal;font-size:9.5px;margin-top:2px">${escHtml(activity.state)}</div>` : ''}
-        ${start ? `<div class="s-handle" id="act-elapsed" style="margin-top:4px">${fmtElapsed(Date.now() - start)} elapsed</div>` : ''}
+        <div class="s-name" style="font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${clean(act.name || '')}</div>
+        ${details}
+        ${state}
+        ${time}
       </div>
     </div>
   `
 
   if (start) {
-    const el = host.querySelector('#act-elapsed')
-    _activityTimer = setInterval(() => {
-      if (el && el.isConnected) el.textContent = fmtElapsed(Date.now() - start) + ' elapsed'
-      else { clearInterval(_activityTimer); _activityTimer = null }
+    var el = box.querySelector('#act-elapsed')
+    activityTimer = setInterval(function() {
+      if (el && el.isConnected) {
+        el.textContent = elapsed(Date.now() - start) + ' elapsed'
+      } else {
+        clearInterval(activityTimer)
+        activityTimer = null
+      }
     }, 1000)
   }
 }
@@ -1173,69 +1417,69 @@ function renderActivity(activity) {
 // fill one status box
 function paintStatus(box, d) {
   if (!box || !d) return
-  const q = sel => box.querySelector(sel)
-  const statusKey = d.discord_status || 'offline'
+  var status = d.discord_status || 'offline'
 
-  const dot = q('.s-dot')
+  var dot = box.querySelector('.s-dot')
   if (dot) {
     dot.classList.remove('s-online', 's-idle', 's-dnd', 's-offline')
-    dot.classList.add('s-' + statusKey)
+    dot.classList.add('s-' + status)
   }
-  const statusText = q('.s-status-text')
+  var statusText = box.querySelector('.s-status-text')
   if (statusText) {
     statusText.classList.remove('s-online', 's-idle', 's-dnd', 's-offline')
-    statusText.classList.add('s-status-text', 's-' + statusKey)
-    statusText.textContent = statusKey
+    statusText.classList.add('s-' + status)
+    statusText.textContent = status
   }
 
-  const u = d.discord_user || {}
-  const displayName = u.global_name || u.username
-  const sName = q('.s-name')
-  const sHandle = q('.s-handle')
-  if (sName && displayName) sName.textContent = displayName
-  if (sHandle && u.username) sHandle.textContent = '@' + u.username
+  var u = d.discord_user || {}
+  var displayName = u.global_name || u.username
+  var nameEl = box.querySelector('.s-name')
+  var handleEl = box.querySelector('.s-handle')
+  if (nameEl && displayName) nameEl.textContent = displayName
+  if (handleEl && u.username) handleEl.textContent = '@' + u.username
 
-  const clan = u.clan || u.primary_guild
-  const nameRow = q('.s-name-row')
+  // server tag next to the name
+  var clan = u.clan || u.primary_guild
+  var nameRow = box.querySelector('.s-name-row')
   if (nameRow) {
-    const existing = nameRow.querySelector('.s-clan')
-    if (existing) existing.remove()
+    var oldTag = nameRow.querySelector('.s-clan')
+    if (oldTag) oldTag.remove()
     if (clan && clan.tag && clan.identity_enabled !== false) {
-      const badgeUrl = clan.badge && clan.identity_guild_id
-        ? `https://cdn.discordapp.com/clan-badges/${clan.identity_guild_id}/${clan.badge}.png?size=16`
-        : null
-      const tagEl = document.createElement('span')
-      tagEl.className = 's-clan'
-      tagEl.innerHTML = `${badgeUrl ? `<img src="${badgeUrl}" alt="" onerror="this.remove()" />` : ''}<span>${escHtml(clan.tag)}</span>`
-      nameRow.appendChild(tagEl)
+      var badge = ''
+      if (clan.badge && clan.identity_guild_id) {
+        badge = '<img src="https://cdn.discordapp.com/clan-badges/' + clan.identity_guild_id + '/' + clan.badge + '.png?size=16" alt="" onerror="this.remove()" />'
+      }
+      var tag = document.createElement('span')
+      tag.className = 's-clan'
+      tag.innerHTML = badge + '<span>' + clean(clan.tag) + '</span>'
+      nameRow.appendChild(tag)
     }
   }
 
-  const avatarUrl = u.id && u.avatar
-    ? `https://cdn.discordapp.com/avatars/${u.id}/${u.avatar}.png?size=128`
-    : null
-  const discAv = q('.disc-av')
-  if (discAv && avatarUrl) {
-    let img = discAv.querySelector('img.disc-avatar')
+  var discAv = box.querySelector('.disc-av')
+  if (discAv && u.id && u.avatar) {
+    var avatarUrl = 'https://cdn.discordapp.com/avatars/' + u.id + '/' + u.avatar + '.png?size=128'
+    var img = discAv.querySelector('img.disc-avatar')
     if (!img) {
-      const svg = discAv.querySelector('svg')
+      var svg = discAv.querySelector('svg')
       if (svg) svg.remove()
       img = document.createElement('img')
       img.className = 'disc-avatar'
       img.alt = displayName || ''
-      img.onerror = function () { this.remove() }
+      img.onerror = function() { this.remove() }
       discAv.appendChild(img)
     }
-    if (img.src !== avatarUrl) img.src = avatarUrl
+    if (img.src != avatarUrl) img.src = avatarUrl
   }
 }
 
 async function lanyard(id) {
   if (!id) return null
   try {
-    const res = await fetch(`https://api.lanyard.rest/v1/users/${id}`)
-    const data = await res.json()
-    return (data && data.success && data.data) ? data.data : null
+    var res = await fetch('https://api.lanyard.rest/v1/users/' + id)
+    var data = await res.json()
+    if (data && data.success && data.data) return data.data
+    return null
   } catch (err) {
     console.log("Lanyard fetch failed", id, err)
     return null
@@ -1243,65 +1487,84 @@ async function lanyard(id) {
 }
 
 async function fetchDiscordPresence() {
-  const d = await lanyard(_activeDiscordId)
+  var d = await lanyard(discordId)
   if (!d) return
   paintStatus(document.getElementById('status-primary'), d)
-  renderActivity((d.activities || []).find(a => a.type !== 4))
+
+  // first activity thats not a custom status
+  var act = null
+  var acts = d.activities || []
+  for (var i = 0; i < acts.length; i++) {
+    if (acts[i].type != 4) {
+      act = acts[i]
+      break
+    }
+  }
+  showActivity(act)
 }
 
 // the alt cards behind the main one, my side only
 async function fetchAltPresences() {
-  const boxes = document.querySelectorAll('.alt-box')
-  for (const box of boxes) {
-    const d = await lanyard(box.dataset.uid)
-    if (d) paintStatus(box, d)
+  var boxes = document.querySelectorAll('.alt-box')
+  for (var i = 0; i < boxes.length; i++) {
+    var d = await lanyard(boxes[i].dataset.uid)
+    if (d) paintStatus(boxes[i], d)
   }
-  layoutStack()   // names/avatars can change the height
+  layoutStack()
 }
 
-const PEEK = 7    // how much of each card behind shows
-const GAP  = 10   // spacing once its open
-let _stackOpen = false
+var peek = 7 // how much of each card behind shows
+var gap = 10 // spacing when its open
+var stackOpen = false
 
 // measure it bc the height moves w fonts n long names
 function layoutStack() {
-  const stack = document.getElementById('acct-stack')
+  var stack = document.getElementById('acct-stack')
   if (!stack) return
-  const primary = document.getElementById('status-primary')
-  const alts = [...stack.querySelectorAll('.alt-box')]
-  if (!primary || !alts.length) return
+  var main = document.getElementById('status-primary')
+  var alts = stack.querySelectorAll('.alt-box')
+  if (!main || alts.length == 0) return
 
-  const h = primary.offsetHeight
-  alts.forEach((el, i) => {
-    const n = i + 1
-    el.style.transform = _stackOpen
-      ? `translateY(${n * (h + GAP)}px) scale(1)`
-      : `translateY(${n * PEEK}px) scale(${(1 - n * 0.03).toFixed(3)})`
-  })
-  stack.style.height = _stackOpen
-    ? `${h + alts.length * (h + GAP)}px`
-    : `${h + alts.length * PEEK}px`
+  var h = main.offsetHeight
+  for (var i = 0; i < alts.length; i++) {
+    var n = i + 1
+    if (stackOpen) {
+      alts[i].style.transform = 'translateY(' + (n * (h + gap)) + 'px) scale(1)'
+    } else {
+      alts[i].style.transform = 'translateY(' + (n * peek) + 'px) scale(' + (1 - n * 0.03).toFixed(3) + ')'
+    }
+  }
+  if (stackOpen) stack.style.height = (h + alts.length * (h + gap)) + 'px'
+  else stack.style.height = (h + alts.length * peek) + 'px'
 }
 
 function initAlts() {
-  const stack = document.getElementById('acct-stack')
+  var stack = document.getElementById('acct-stack')
   if (!stack || !stack.querySelector('.alt-box')) return
 
-  const toggle = () => {
+  function toggleStack() {
     if (document.body.classList.contains('princess-mode')) return
-    _stackOpen = !_stackOpen
-    stack.classList.toggle('open', _stackOpen)
-    stack.setAttribute('aria-expanded', String(_stackOpen))
+    stackOpen = !stackOpen
+    if (stackOpen) {
+      stack.classList.add('open')
+      stack.setAttribute('aria-expanded', 'true')
+    } else {
+      stack.classList.remove('open')
+      stack.setAttribute('aria-expanded', 'false')
+    }
     layoutStack()
   }
 
-  stack.addEventListener('click', toggle)
-  stack.addEventListener('keydown', e => {
-    if (e.code === 'Enter' || e.code === 'Space') { e.preventDefault(); toggle() }
+  stack.addEventListener('click', toggleStack)
+  stack.addEventListener('keydown', function(e) {
+    if (e.code == 'Enter' || e.code == 'Space') {
+      e.preventDefault()
+      toggleStack()
+    }
   })
   window.addEventListener('resize', layoutStack)
   layoutStack()
-  // fonts land late n change the height
+  // fonts load late n change the height
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutStack)
 }
 
@@ -1312,38 +1575,47 @@ function bootLanyard() {
   setInterval(fetchDiscordPresence, 15000)
   setInterval(fetchAltPresences, 30000)
 }
-// this sits at the end of body so the dom is usually up already
-if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootLanyard)
+
+if (document.readyState == 'loading') document.addEventListener('DOMContentLoaded', bootLanyard)
 else bootLanyard()
 
 // overlay
-;(function initIntro() {
-  const ov = document.getElementById('intro')
-  if (!ov) return
-  // next frame or theres nothing to fade from
-  requestAnimationFrame(() => requestAnimationFrame(() => ov.classList.add('ready')))
-  let dismissed = false
-const dismiss = () => {
-  if (dismissed) return
-  dismissed = true
-  ov.classList.add('hide')
+var intro = document.getElementById('intro')
+var introGone = false
+
+function closeIntro() {
+  if (introGone) return
+  introGone = true
+  intro.classList.add('hide')
   document.body.classList.remove('intro-active')
 
   // msuciccccc
-  const audioEl = window.__playerAudio
-  if (audioEl) {
-    audioEl.play().catch(() => {})
+  if (window.__playerAudio) {
+    window.__playerAudio.play().catch(function() {})
   }
 
-  setTimeout(() => { ov.remove() }, 2700)
+  setTimeout(function() {
+    intro.remove()
+  }, 2700)
 }
-  // no auto dismiss, u gotta click
-  ov.addEventListener('click', dismiss, { once: true })
-  ov.setAttribute('tabindex', '0')
-  ov.addEventListener('keydown', e => {
-    if (e.code === 'Enter' || e.code === 'Space') { e.preventDefault(); dismiss() }
+
+if (intro) {
+  // wait a frame or theres nothing to fade from
+  requestAnimationFrame(function() {
+    requestAnimationFrame(function() {
+      intro.classList.add('ready')
+    })
   })
-})()
+  // no auto dismiss, u gotta click
+  intro.addEventListener('click', closeIntro, { once: true })
+  intro.setAttribute('tabindex', '0')
+  intro.addEventListener('keydown', function(e) {
+    if (e.code == 'Enter' || e.code == 'Space') {
+      e.preventDefault()
+      closeIntro()
+    }
+  })
+}
 </script>
 </body>
 </html>
