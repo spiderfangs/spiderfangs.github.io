@@ -39,6 +39,10 @@ const SITE = {
     src: "images/bottom.mp4",
     label: "vespers",
   },
+  wall: {
+    title: "leave a mark",
+    api: "https://gb.boyfie.org/entries",
+  },
 }
 
 // ░░░░░░░░  KYLIEEEEEEE  ░░░░
@@ -51,6 +55,7 @@ const HER_WORLD = {
   name: "kylie",
   about: "pink princess kiddo",
   galleryTitle: "gallery",
+  wallTitle: "say hi to us",
   hideLinks: true,
 
   music: {

@@ -121,6 +121,25 @@
             <div class="media-grain"></div>
           </div>
         </div>
+
+        <div class="panel" id="wall">
+          <div class="p-header">
+            <span class="p-label" id="wall-title"></span>
+            <span class="wall-count" id="wall-count"></span>
+          </div>
+          <form class="wall-form" id="wall-form" autocomplete="off">
+            <div class="wall-row">
+              <input class="wall-input" id="wall-name" maxlength="24" placeholder="name" aria-label="Name" required>
+              <button class="link-btn" type="submit" id="wall-send">post</button>
+            </div>
+            <textarea class="wall-input" id="wall-body" maxlength="300" rows="2" placeholder="say smth" aria-label="Message" required></textarea>
+            <input class="wall-hp" id="wall-web" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <div class="wall-msg" id="wall-msg" role="status"></div>
+          </form>
+          <div class="wall-list" id="wall-list">
+            <div class="wall-empty">loading...</div>
+          </div>
+        </div>
       </main>
     </div>
   </div>
