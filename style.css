@@ -501,3 +501,30 @@ body.princess-mode .trk-item.active { background: rgba(231,150,185,0.1); }
 @media (max-width: 700px) {
   #her-bunny { right: 12px; bottom: 12px; width: 30px; height: 30px; }
 }
+
+.wall-count { margin-left: auto; font-family: var(--font-mono); font-size: 8px; color: var(--muted); letter-spacing: 0.15em; }
+.wall-form { padding: 12px 14px; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; }
+.wall-row { display: flex; gap: 8px; }
+.wall-input { width: 100%; background: transparent; border: 1px solid var(--border); border-radius: 2px; color: var(--text); font-family: var(--font); font-size: 12px; padding: 7px 10px; outline: none; resize: vertical; transition: border-color 0.5s ease, box-shadow 0.5s ease; }
+.wall-input::placeholder { color: var(--muted); }
+.wall-input:focus { border-color: var(--border-2); box-shadow: 0 0 14px rgba(230,230,230,0.05); }
+#wall-name { flex: 1; min-width: 0; }
+textarea.wall-input { min-height: 54px; max-height: 180px; line-height: 1.6; }
+#wall-send { flex-shrink: 0; }
+#wall-send:disabled { opacity: 0.4; cursor: default; }
+.wall-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.wall-msg { font-family: var(--font-mono); font-size: 9px; color: var(--soft); letter-spacing: 0.06em; min-height: 12px; }
+.wall-msg.bad { color: var(--blood-txt); }
+.wall-list { max-height: 360px; overflow-y: auto; }
+.wall-entry { padding: 10px 14px; border-bottom: 1px solid var(--border); }
+.wall-entry:last-child { border-bottom: none; }
+.wall-top { display: flex; align-items: baseline; gap: 8px; margin-bottom: 4px; }
+.wall-name { color: var(--bright); font-size: 11px; font-weight: 500; overflow-wrap: anywhere; }
+.wall-name.from-her::after { content: ' \2661'; color: var(--muted); font-size: 10px; }
+.wall-time { margin-left: auto; flex-shrink: 0; font-family: var(--font-mono); font-size: 8px; color: var(--muted); letter-spacing: 0.1em; }
+.wall-text { color: var(--soft); font-size: 12px; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; }
+.wall-empty { padding: 14px; font-family: var(--font-mono); font-size: 9px; color: var(--muted); letter-spacing: 0.1em; }
+
+body.princess-mode .wall-input { background: rgba(255,255,255,0.45); }
+body.princess-mode .wall-input:focus { box-shadow: 0 0 14px rgba(231,150,185,0.18); }
+body.princess-mode .wall-msg.bad { color: #c2476a; }

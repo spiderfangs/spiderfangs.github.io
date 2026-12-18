@@ -480,11 +480,13 @@ function swapText(her) {
     if (about) about.textContent = HER_WORLD.about
     setText('gal-title', HER_WORLD.galleryTitle)
     setText('bottom-label', HER_WORLD.bottomMedia.label)
+    setText('wall-title', HER_WORLD.wallTitle)
   } else {
     if (name) name.textContent = SITE.user.name
     if (about) about.textContent = SITE.about
     setText('gal-title', SITE.gallery.title)
     setText('bottom-label', SITE.bottomMedia.label)
+    setText('wall-title', SITE.wall.title)
   }
 
   var links = document.getElementById('links-section')
@@ -575,6 +577,124 @@ function initHerWorld() {
   if (start) setSide(true, false)
 }
 
+function timeAgo(ms) {
+  var s = Math.floor((Date.now() - ms) / 1000)
+  if (s < 60) return 'just now'
+  var m = Math.floor(s / 60)
+  if (m < 60) return m + 'm ago'
+  var h = Math.floor(m / 60)
+  if (h < 24) return h + 'h ago'
+  var d = Math.floor(h / 24)
+  if (d < 30) return d + 'd ago'
+  return new Date(ms).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })
+}
+
+function wallEntry(e) {
+  var row = document.createElement('div')
+  row.className = 'wall-entry'
+
+  var top = document.createElement('div')
+  top.className = 'wall-top'
+  var who = document.createElement('span')
+  who.className = 'wall-name'
+  who.textContent = e.name
+  if (e.side == 'her') who.classList.add('from-her')
+  var when = document.createElement('span')
+  when.className = 'wall-time'
+  when.textContent = timeAgo(e.created_at)
+  when.title = new Date(e.created_at).toLocaleString()
+  top.appendChild(who)
+  top.appendChild(when)
+
+  var text = document.createElement('div')
+  text.className = 'wall-text'
+  text.textContent = e.body
+
+  row.appendChild(top)
+  row.appendChild(text)
+  return row
+}
+
+function initWall() {
+  var form = document.getElementById('wall-form')
+  var list = document.getElementById('wall-list')
+  var nameBox = document.getElementById('wall-name')
+  var bodyBox = document.getElementById('wall-body')
+  var send = document.getElementById('wall-send')
+  var msg = document.getElementById('wall-msg')
+  var count = document.getElementById('wall-count')
+  var entries = []
+
+  setText('wall-title', SITE.wall.title)
+  nameBox.value = getSaved('wall_name') || ''
+
+  function show() {
+    list.innerHTML = ''
+    if (!entries.length) {
+      list.innerHTML = '<div class="wall-empty">nobody yet, be first</div>'
+    }
+    for (var i = 0; i < entries.length; i++) list.appendChild(wallEntry(entries[i]))
+    count.textContent = entries.length ? entries.length : ''
+  }
+
+  function say(text, bad) {
+    msg.textContent = text
+    msg.classList.toggle('bad', !!bad)
+  }
+
+  fetch(SITE.wall.api)
+    .then(function(r) { return r.json() })
+    .then(function(data) {
+      entries = data.entries || []
+      show()
+    })
+    .catch(function() {
+      list.innerHTML = '<div class="wall-empty">couldnt load it rn</div>'
+    })
+
+  bodyBox.addEventListener('keydown', function(e) {
+    if (e.key == 'Enter' && (e.ctrlKey || e.metaKey)) form.requestSubmit()
+  })
+
+  form.addEventListener('submit', function(e) {
+    e.preventDefault()
+    if (send.disabled) return
+    send.disabled = true
+    say('posting...')
+    save('wall_name', nameBox.value.trim())
+
+    fetch(SITE.wall.api, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: nameBox.value,
+        body: bodyBox.value,
+        side: herSide ? 'her' : 'me',
+        website: document.getElementById('wall-web').value,
+      }),
+    })
+      .then(function(r) { return r.json() })
+      .then(function(data) {
+        if (data.error) {
+          say(data.error, true)
+          return
+        }
+        if (data.entry) {
+          entries.unshift(data.entry)
+          show()
+        }
+        bodyBox.value = ''
+        say('posted :)')
+      })
+      .catch(function() {
+        say('something broke try again', true)
+      })
+      .finally(function() {
+        send.disabled = false
+      })
+  })
+}
+
 var discordId = SITE.user.discordUserId
 function setDiscordId(id) {
   if (!id || id == discordId) return
@@ -586,6 +706,7 @@ fillSidebar()
 fillMain()
 initPlayer()
 initGallery()
+initWall()
 initHerWorld()
 
 // lanyard shit
