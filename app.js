@@ -529,6 +529,7 @@ function setSide(her, animate) {
   if (HER_WORLD.swapImages) swapImages(her)
   setFavicon(her)
   swapText(her)
+  loadWall()
 
   if (her) setDiscordId(HER_WORLD.discordUserId)
   else setDiscordId(SITE.user.discordUserId)
@@ -598,7 +599,6 @@ function wallEntry(e) {
   var who = document.createElement('span')
   who.className = 'wall-name'
   who.textContent = e.name
-  if (e.side == 'her') who.classList.add('from-her')
   var when = document.createElement('span')
   when.className = 'wall-time'
   when.textContent = timeAgo(e.created_at)
@@ -614,6 +614,8 @@ function wallEntry(e) {
   row.appendChild(text)
   return row
 }
+
+var loadWall = function() {}
 
 function initWall() {
   var form = document.getElementById('wall-form')
@@ -642,15 +644,29 @@ function initWall() {
     msg.classList.toggle('bad', !!bad)
   }
 
-  fetch(SITE.wall.api)
-    .then(function(r) { return r.json() })
-    .then(function(data) {
-      entries = data.entries || []
-      show()
-    })
-    .catch(function() {
-      list.innerHTML = '<div class="wall-empty">couldnt load it rn</div>'
-    })
+  var loaded = null
+
+  loadWall = function() {
+    var side = herSide ? 'her' : 'me'
+    if (side == loaded) return
+    loaded = side
+    entries = []
+    count.textContent = ''
+    say('')
+    list.innerHTML = '<div class="wall-empty">loading...</div>'
+
+    fetch(SITE.wall.api + '?side=' + side)
+      .then(function(r) { return r.json() })
+      .then(function(data) {
+        if (loaded != side) return
+        entries = data.entries || []
+        show()
+      })
+      .catch(function() {
+        if (loaded != side) return
+        list.innerHTML = '<div class="wall-empty">couldnt load it rn</div>'
+      })
+  }
 
   bodyBox.addEventListener('keydown', function(e) {
     if (e.key == 'Enter' && (e.ctrlKey || e.metaKey)) form.requestSubmit()
@@ -662,6 +678,7 @@ function initWall() {
     send.disabled = true
     say('posting...')
     save('wall_name', nameBox.value.trim())
+    var side = herSide ? 'her' : 'me'
 
     fetch(SITE.wall.api, {
       method: 'POST',
@@ -669,7 +686,7 @@ function initWall() {
       body: JSON.stringify({
         name: nameBox.value,
         body: bodyBox.value,
-        side: herSide ? 'her' : 'me',
+        side: side,
         website: document.getElementById('wall-web').value,
       }),
     })
@@ -679,7 +696,7 @@ function initWall() {
           say(data.error, true)
           return
         }
-        if (data.entry) {
+        if (data.entry && side == loaded) {
           entries.unshift(data.entry)
           show()
         }
@@ -708,6 +725,7 @@ initPlayer()
 initGallery()
 initWall()
 initHerWorld()
+loadWall()
 
 // lanyard shit
 console.log("Lanyard script running")
