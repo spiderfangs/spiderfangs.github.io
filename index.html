@@ -541,14 +541,16 @@
   </div>
 
 <script>
-var titles = ["<_<", ">_<", ">_>"]
-var t = 0
-setInterval(function(){
-  document.title = titles[t]
-  t++
-  if (t >= titles.length) t = 0
+// tab title
+var tabTitles = ["<_<", ">_<", ">_>"]
+var tabNum = 0
+setInterval(function() {
+  document.title = tabTitles[tabNum]
+  tabNum = tabNum + 1
+  if (tabNum >= tabTitles.length) tabNum = 0
 }, 3000)
 
+// my stuff
 
 const SITE = {
   user: {
@@ -560,8 +562,8 @@ const SITE = {
     discordUserId: "1375870716691480767",
     altDiscordIds: [
       "1532392432086417482",
-      "911073545734467654"
-    ]
+      "911073545734467654",
+    ],
   },
   links: [
     { label: `<svg style="display:block" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>`, url: "https://youtube.com/@ħacks" },
@@ -575,21 +577,20 @@ const SITE = {
       { title: "skin", file: "audio/skin.mp3" },
       { title: "pink milk", file: "audio/pink_milk.mp3" },
       { title: "IMG_1072", file: "audio/IMG_1072.mp3" },
-      { title: "twilight",  file: "audio/twilight.mp3"  },
-      //{ title: "lucid", file: "audio/lucid.mp3" },
+      { title: "twilight", file: "audio/twilight.mp3" },
     ],
   },
   gallery: {
     title: "gallery",
     items: [
       { image: "images/grunge.jpg", caption: "", number: "01 / 04" },
-      { image: "images/adore.jpg", caption: "i love her",         number: "02 / 04" },
-      { image: "images/nosferatu.jpg", caption: "^,..,^",   number: "03 / 04" },
+      { image: "images/adore.jpg", caption: "i love her", number: "02 / 04" },
+      { image: "images/nosferatu.jpg", caption: "^,..,^", number: "03 / 04" },
       { image: "images/us.jpg", caption: "us", number: "04 / 04" },
     ],
   },
   bottomMedia: {
-    src:   "images/bottom.mp4",
+    src: "images/bottom.mp4",
     label: "vespers",
   },
 }
@@ -599,7 +600,8 @@ const SITE = {
 const HER_WORLD = {
   swapMusic: true,
   swapImages: true,
-  discordUserId: "855097872458055680",
+
+  discordUserId: "855097872458055680", // her lanyard
 
   name: "kylie",
   about: "pink princess kiddo",
@@ -612,8 +614,8 @@ const HER_WORLD = {
       { title: "clouds", file: "audio/her/cloud.mp3" },
       { title: "speed trials", file: "audio/her/speed_trials.mp3" },
       { title: "la mer", file: "audio/her/la_mer.mp3" },
-      { title: "beauty school", file: "audio/her/beauty_school.mp3" }
-    ]
+      { title: "beauty school", file: "audio/her/beauty_school.mp3" },
+    ],
   },
 
   avatar: "images/her/puppy.png",
@@ -623,36 +625,43 @@ const HER_WORLD = {
     { image: "images/her/01.jpg", caption: "memory!!!", number: "03 / 04" },
     { image: "images/her/04.jpg", caption: "i love lilies of the valley", number: "04 / 04" },
   ],
-  bottomMedia: { src: "images/her/bottom.jpg", label: "bunny princess kylie" }
+  bottomMedia: { src: "images/her/bottom.jpg", label: "bunny princess kylie" },
 }
 
+// dont touch below here
 
-var icons = {
-  prev: '<svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor"><polygon points="10,0 2,5 10,10"/><rect x="0" y="0" width="2" height="10"/></svg>',
-  stop: '<svg width="8" height="8" viewBox="0 0 8 8" fill="currentColor"><rect width="8" height="8"/></svg>',
-  play: '<svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor"><polygon points="0,0 10,5 0,10"/></svg>',
-  pause: '<svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor"><rect x="0" y="0" width="3" height="10"/><rect x="5" y="0" width="3" height="10"/></svg>',
-  next: '<svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor"><polygon points="0,0 8,5 0,10"/><rect x="8" y="0" width="2" height="10"/></svg>',
-  arrow: '<svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor"><polygon points="0,0 10,5 0,10"/></svg>',
-  dc: '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057.1 18.08.11 18.1.13 18.11a19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>'
+// icons
+var prevIcon = '<svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor"><polygon points="10,0 2,5 10,10"/><rect x="0" y="0" width="2" height="10"/></svg>'
+var stopIcon = '<svg width="8" height="8" viewBox="0 0 8 8" fill="currentColor"><rect width="8" height="8"/></svg>'
+var playIcon = '<svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor"><polygon points="0,0 10,5 0,10"/></svg>'
+var pauseIcon = '<svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor"><rect x="0" y="0" width="3" height="10"/><rect x="5" y="0" width="3" height="10"/></svg>'
+var nextIcon = '<svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor"><polygon points="0,0 8,5 0,10"/><rect x="8" y="0" width="2" height="10"/></svg>'
+var arrowIcon = '<svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor"><polygon points="0,0 10,5 0,10"/></svg>'
+var discordIcon = '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057.1 18.08.11 18.1.13 18.11a19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>'
+
+var bars = '<div class="bars"><span></span><span></span><span></span></div>'
+
+function isVideo(src) {
+  return /\.(mp4|webm|ogg)$/i.test(src)
 }
 
-
-function makeSidebar() {
-  var u = SITE.user
+// sidebar
+function buildSidebar() {
+  var user = SITE.user
+  var links = SITE.links
 
   var alts = []
-  if (u.altDiscordIds) {
-    for (var i = 0; i < u.altDiscordIds.length; i++) {
-      if (u.altDiscordIds[i]) alts.push(u.altDiscordIds[i])
+  if (user.altDiscordIds) {
+    for (var i = 0; i < user.altDiscordIds.length; i++) {
+      if (user.altDiscordIds[i]) alts.push(user.altDiscordIds[i])
     }
   }
 
-  var altHtml = ""
+  var altBoxes = ''
   for (var i = 0; i < alts.length; i++) {
-    altHtml = altHtml + `
+    altBoxes += `
           <div class="status-box alt-box" data-uid="${alts[i]}">
-            <div class="disc-av">${icons.dc}</div>
+            <div class="disc-av">${discordIcon}</div>
             <div class="s-info">
               <div class="s-name-row"><span class="s-name">&nbsp;</span></div>
               <div class="s-handle"></div>
@@ -664,55 +673,55 @@ function makeSidebar() {
           </div>`
   }
 
-  var extra = ""
-  var caret = ""
-  if (alts.length) {
-    extra = 'role="button" tabindex="0" aria-expanded="false"'
-    caret = '<span class="stack-caret">' + icons.arrow + '</span>'
+  var stackAttrs = ''
+  var caret = ''
+  if (alts.length > 0) {
+    stackAttrs = 'role="button" tabindex="0" aria-expanded="false"'
+    caret = '<span class="stack-caret">' + arrowIcon + '</span>'
   }
 
-  var linksHtml = ""
-  if (SITE.links.length > 0) {
-    var btns = ""
-    SITE.links.forEach(function(l) {
-      btns += '<a class="link-btn" href="' + l.url + '" target="_blank" rel="noopener">' + l.label + '</a>'
-    })
+  var linksHtml = ''
+  if (links.length > 0) {
+    var linkBtns = ''
+    for (var i = 0; i < links.length; i++) {
+      linkBtns += '<a class="link-btn" href="' + links[i].url + '" target="_blank" rel="noopener">' + links[i].label + '</a>'
+    }
     linksHtml = `
       <div id="links-section">
         <div class="section-lbl">links</div>
         <div class="links-row">
-          ${btns}
+          ${linkBtns}
         </div>
       </div>`
   }
 
-  document.getElementById("sidebar").innerHTML = `
-    <div class="sb-username">${u.name}</div>
+  document.getElementById('sidebar').innerHTML = `
+    <div class="sb-username">${user.name}</div>
     <div class="sb-avatar">
-      <img src="${u.avatar}" alt="${u.name}"
+      <img src="${user.avatar}" alt="${user.name}"
            onerror="this.style.display='none';this.parentElement.innerHTML='<div class=ph>✦</div>'" />
     </div>
     <div>
       <div class="section-lbl">status</div>
       <div class="acct-stack" id="acct-stack"
-           ${extra}>
+           ${stackAttrs}>
         <div class="status-box" id="status-primary">
           <div class="disc-av">
-            ${icons.dc}
+            ${discordIcon}
           </div>
           <div class="s-info">
             <div class="s-name-row">
-              <span class="s-name">${u.name}</span>
+              <span class="s-name">${user.name}</span>
             </div>
-            <div class="s-handle">${u.handle}</div>
+            <div class="s-handle">${user.handle}</div>
             <div class="s-status-row">
-              <span class="s-dot s-${u.status}"></span>
-              <span class="s-status-text s-${u.status}">${u.status}</span>
+              <span class="s-dot s-${user.status}"></span>
+              <span class="s-status-text s-${user.status}">${user.status}</span>
             </div>
           </div>
           ${caret}
         </div>
-        ${altHtml}
+        ${altBoxes}
       </div>
     </div>
     <div id="discord-activity"></div>
@@ -720,52 +729,60 @@ function makeSidebar() {
   `
 }
 
-function trackRows(list, on) {
-  var out = ''
-  for (let i = 0; i < list.length; i++) {
-    let active = i == on
-    out += `
-          <div class="trk-item${active ? ' active' : ''}" data-idx="${i}">
-            <span class="trk-num">${i+1}</span>
-            <span class="trk-name">${list[i].title}</span>
-            ${active ? '<div class="bars"><span></span><span></span><span></span></div>' : ''}
+function trackListHtml(tracks, active) {
+  var html = ''
+  for (var i = 0; i < tracks.length; i++) {
+    var cls = 'trk-item'
+    var b = ''
+    if (i == active) {
+      cls = 'trk-item active'
+      b = bars
+    }
+    html += `
+          <div class="${cls}" data-idx="${i}">
+            <span class="trk-num">${i + 1}</span>
+            <span class="trk-name">${tracks[i].title}</span>
+            ${b}
           </div>`
   }
-  return out
+  return html
 }
 
-function dotButtons(n) {
-  var d = ''
-  for (var i = 0; i < n; i++) {
-    d += `<button class="dot${i==0 ? ' active' : ''}" data-idx="${i}" aria-label="Slide ${i+1}"></button>`
+function dotsHtml(count) {
+  var html = ''
+  for (var i = 0; i < count; i++) {
+    var cls = 'dot'
+    if (i == 0) cls = 'dot active'
+    html += '<button class="' + cls + '" data-idx="' + i + '" aria-label="Slide ' + (i + 1) + '"></button>'
   }
-  return d
+  return html
 }
 
-function makeMain() {
-  let tracks = SITE.music.tracks
-  let first = SITE.music.defaultTrack
-  let pics = SITE.gallery.items
-  let bm = SITE.bottomMedia
+// main
+function buildMain() {
+  var tracks = SITE.music.tracks
+  var first = SITE.music.defaultTrack
+  var pics = SITE.gallery.items
+  var bottom = SITE.bottomMedia
 
-  let media
-  if (/\.(mp4|webm|ogg)$/i.test(bm.src)) {
-    media = `<video src="${bm.src}" autoplay loop muted playsinline></video>`
+  var bottomHtml = ''
+  if (isVideo(bottom.src)) {
+    bottomHtml = '<video src="' + bottom.src + '" autoplay loop muted playsinline></video>'
   } else {
-    media = `<img src="${bm.src}" alt="media" onerror="this.style.display='none'" />`
+    bottomHtml = '<img src="' + bottom.src + '" alt="media" onerror="this.style.display=\'none\'" />'
   }
 
-  document.getElementById("main").innerHTML = `
+  document.getElementById('main').innerHTML = `
     <div class="panel">
       <div class="p-header"><span class="p-label">♪ now playing</span></div>
       <div class="player-body">
         <div class="trk-title" id="trk-title">${tracks[first].title}</div>
         <div class="transport">
           <div class="t-btns">
-            <button class="c-btn" id="bp" aria-label="Prev">${icons.prev}</button>
-            <button class="c-btn" id="bs" aria-label="Stop">${icons.stop}</button>
-            <button class="c-btn play" id="bpl" aria-label="Play">${icons.play}</button>
-            <button class="c-btn" id="bn" aria-label="Next">${icons.next}</button>
+            <button class="c-btn" id="bp" aria-label="Prev">${prevIcon}</button>
+            <button class="c-btn" id="bs" aria-label="Stop">${stopIcon}</button>
+            <button class="c-btn play" id="bpl" aria-label="Play">${playIcon}</button>
+            <button class="c-btn" id="bn" aria-label="Next">${nextIcon}</button>
           </div>
           <div class="vol-row">
             <span class="vol-lbl">volume</span>
@@ -788,7 +805,7 @@ function makeMain() {
       </div>
       <div class="queue-lbl">track queue</div>
       <div id="tlist">
-        ${trackRows(tracks, first)}
+        ${trackListHtml(tracks, first)}
       </div>
     </div>
 
@@ -814,11 +831,11 @@ function makeMain() {
           </div>
           <div class="gal-nav">
             <div class="dots" id="gdots">
-              ${dotButtons(pics.length)}
+              ${dotsHtml(pics.length)}
             </div>
             <div class="arr-btns">
-              <button class="arr-btn prev" id="gprev" aria-label="Prev">${icons.arrow}</button>
-              <button class="arr-btn" id="gnext" aria-label="Next">${icons.arrow}</button>
+              <button class="arr-btn prev" id="gprev" aria-label="Prev">${arrowIcon}</button>
+              <button class="arr-btn" id="gnext" aria-label="Next">${arrowIcon}</button>
             </div>
           </div>
         </div>
@@ -826,33 +843,41 @@ function makeMain() {
     </div>
 
     <div class="panel">
-      <div class="p-header"><span class="p-label" id="bottom-label">${bm.label}</span></div>
+      <div class="p-header"><span class="p-label" id="bottom-label">${bottom.label}</span></div>
       <div class="media-w">
-        ${media}
+        ${bottomHtml}
         <div class="media-grain"></div>
       </div>
     </div>
   `
 }
 
+// player
 
-// localStorage throws in some browsers if u block site data so try catch it
-function lsGet(k) {
-  try { return localStorage.getItem(k) }
-  catch(e) { return null }
-}
-function lsSet(k, v) {
-  try { localStorage.setItem(k, v) } catch(e) {}
-}
-
-function fmt(sec) {
-  if (!isFinite(sec)) return "0:00"
-  var m = Math.floor(sec / 60)
-  var s = Math.floor(sec % 60)
-  return m + ":" + (s < 10 ? "0" + s : s)
+// storage throws if site data is blocked dont let it kill everything
+function getSaved(key) {
+  try {
+    return localStorage.getItem(key)
+  } catch (e) {
+    return null
+  }
 }
 
-function player() {
+function save(key, value) {
+  try {
+    localStorage.setItem(key, value)
+  } catch (e) {}
+}
+
+function formatTime(secs) {
+  if (!isFinite(secs)) return '0:00'
+  var m = Math.floor(secs / 60)
+  var s = Math.floor(secs % 60)
+  if (s < 10) s = '0' + s
+  return m + ':' + s
+}
+
+function initPlayer() {
   var tracks = SITE.music.tracks
   var cur = SITE.music.defaultTrack
   var playing = false
@@ -860,344 +885,425 @@ function player() {
   var audio = new Audio()
   window.__playerAudio = audio
   audio.src = tracks[cur].file
-  audio.preload = "metadata"
+  audio.preload = 'metadata'
 
-  var vol = parseFloat(lsGet("biolink_vol") || "0.5")
+  var vol = parseFloat(getSaved('biolink_vol') || '0.5')
   audio.volume = vol
 
-  var playBtn = document.getElementById("bpl")
-  var volSlider = document.getElementById("vs")
-  var seek = document.getElementById("ps")
-  var list = document.getElementById("tlist")
+  var prevBtn = document.getElementById('bp')
+  var stopBtn = document.getElementById('bs')
+  var playBtn = document.getElementById('bpl')
+  var nextBtn = document.getElementById('bn')
+  var volSlider = document.getElementById('vs')
+  var volFill = document.getElementById('vf')
+  var seek = document.getElementById('ps')
+  var seekFill = document.getElementById('pf')
+  var curTime = document.getElementById('tc')
+  var totalTime = document.getElementById('tt')
+  var title = document.getElementById('trk-title')
+  var list = document.getElementById('tlist')
 
   volSlider.value = vol
-  document.getElementById("vf").style.width = vol * 100 + "%"
+  volFill.style.width = (vol * 100) + '%'
 
-  function highlight() {
-    document.getElementById("trk-title").textContent = tracks[cur].title
-    var rows = list.querySelectorAll(".trk-item")
-    for (var i = 0; i < rows.length; i++) {
-      var b = rows[i].querySelector(".bars")
+  function updateList() {
+    title.textContent = tracks[cur].title
+    var items = list.querySelectorAll('.trk-item')
+    for (var i = 0; i < items.length; i++) {
+      var b = items[i].querySelector('.bars')
       if (i == cur) {
-        rows[i].classList.add("active")
+        items[i].classList.add('active')
         if (!b) {
-          var bars = document.createElement("div")
-          bars.className = "bars"
-          bars.innerHTML = "<span></span><span></span><span></span>"
-          rows[i].appendChild(bars)
+          var d = document.createElement('div')
+          d.className = 'bars'
+          d.innerHTML = '<span></span><span></span><span></span>'
+          items[i].appendChild(d)
         }
       } else {
-        rows[i].classList.remove("active")
+        items[i].classList.remove('active')
         if (b) b.remove()
       }
     }
   }
 
-  function icon() {
-    playBtn.innerHTML = playing ? icons.pause : icons.play
+  function setIcon() {
+    if (playing) playBtn.innerHTML = pauseIcon
+    else playBtn.innerHTML = playIcon
   }
 
-  function go() {
+  function startPlaying() {
     audio.play().then(function() {
       playing = true
-      icon()
-    }).catch(function(){})
+      setIcon()
+    }).catch(function() {})
   }
 
-  function load(i, autoplay) {
-    cur = i
-    audio.src = tracks[i].file
+  function load(idx, autoplay) {
+    cur = idx
+    audio.src = tracks[idx].file
     audio.load()
-    highlight()
-    if (autoplay) go()
+    updateList()
+    if (autoplay) startPlaying()
   }
 
   function toggle() {
     if (playing) audio.pause()
-    else audio.play().catch(function(){})
+    else audio.play().catch(function() {})
   }
 
-  audio.addEventListener("play", function() { playing = true; icon() })
-  audio.addEventListener("pause", function() { playing = false; icon() })
-  audio.addEventListener("ended", function() {
-    load((cur + 1) % tracks.length, true)
-  })
-  audio.addEventListener("loadedmetadata", function() {
-    document.getElementById("tt").textContent = fmt(audio.duration)
-  })
-  audio.addEventListener("timeupdate", function() {
-    if (!audio.duration) return
-    var p = audio.currentTime / audio.duration
-    document.getElementById("tc").textContent = fmt(audio.currentTime)
-    seek.value = p
-    document.getElementById("pf").style.width = (p*100) + "%"
-  })
-
-  playBtn.onclick = toggle
-  document.getElementById("bs").onclick = function() { audio.pause() }
-  document.getElementById("bp").onclick = function() {
-    load((cur - 1 + tracks.length) % tracks.length, playing)
-  }
-  document.getElementById("bn").onclick = function() {
+  function nextTrack() {
     load((cur + 1) % tracks.length, playing)
   }
 
-  seek.addEventListener("input", function() {
-    if (audio.duration) audio.currentTime = seek.value * audio.duration
-    document.getElementById("pf").style.width = seek.value * 100 + "%"
-  })
-
-  volSlider.addEventListener("input", function() {
-    var v = parseFloat(volSlider.value)
-    audio.volume = v
-    document.getElementById("vf").style.width = v * 100 + "%"
-    lsSet("biolink_vol", v)
-  })
-
-  list.addEventListener("click", function(e) {
-    var row = e.target.closest(".trk-item")
-    if (!row) return
-    var i = parseInt(row.dataset.idx)
-    if (i == cur) toggle()
-    else load(i, true)
-  })
-
-  window.__player = {
-    setPlaylist: function(newTracks, opts) {
-      if (!newTracks || !newTracks.length) return
-      opts = opts || {}
-      var was = playing
-      tracks = newTracks
-      cur = 0
-      list.innerHTML = trackRows(tracks, 0)
-      audio.src = tracks[0].file
-      audio.preload = "auto" // otherwise it doesnt play on the first visit
-      audio.load()
-      document.getElementById("trk-title").textContent = tracks[0].title
-
-      if (opts.autoplay && (opts.force || was)) {
-        if (audio.readyState >= 2) go()
-        else audio.addEventListener("canplay", go, { once: true })
-      }
-    }
+  function prevTrack() {
+    load((cur - 1 + tracks.length) % tracks.length, playing)
   }
 
-  document.addEventListener("keydown", function(e) {
+  audio.addEventListener('play', function() {
+    playing = true
+    setIcon()
+  })
+  audio.addEventListener('pause', function() {
+    playing = false
+    setIcon()
+  })
+  audio.addEventListener('ended', function() {
+    load((cur + 1) % tracks.length, true)
+  })
+  audio.addEventListener('loadedmetadata', function() {
+    totalTime.textContent = formatTime(audio.duration)
+  })
+  audio.addEventListener('timeupdate', function() {
+    if (!audio.duration) return
+    var p = audio.currentTime / audio.duration
+    curTime.textContent = formatTime(audio.currentTime)
+    seek.value = p
+    seekFill.style.width = (p * 100) + '%'
+  })
+
+  playBtn.addEventListener('click', toggle)
+  stopBtn.addEventListener('click', function() { audio.pause() })
+  prevBtn.addEventListener('click', prevTrack)
+  nextBtn.addEventListener('click', nextTrack)
+
+  seek.addEventListener('input', function() {
+    if (audio.duration) audio.currentTime = seek.value * audio.duration
+    seekFill.style.width = (seek.value * 100) + '%'
+  })
+
+  volSlider.addEventListener('input', function() {
+    var v = parseFloat(volSlider.value)
+    audio.volume = v
+    volFill.style.width = (v * 100) + '%'
+    save('biolink_vol', v)
+  })
+
+  list.addEventListener('click', function(e) {
+    var item = e.target.closest('.trk-item')
+    if (!item) return
+    var idx = parseInt(item.dataset.idx)
+    if (idx == cur) toggle()
+    else load(idx, true)
+  })
+
+  // used when switching sides
+  function setPlaylist(newTracks, opts) {
+    if (!newTracks || newTracks.length == 0) return
+    if (!opts) opts = {}
+    var wasPlaying = playing
+    tracks = newTracks
+    cur = 0
+    list.innerHTML = trackListHtml(tracks, 0)
+    audio.src = tracks[0].file
+    audio.preload = 'auto'
+    audio.load()
+    title.textContent = tracks[0].title
+
+    if (opts.autoplay && (opts.force || wasPlaying)) {
+      if (audio.readyState >= 2) startPlaying()
+      else audio.addEventListener('canplay', startPlaying, { once: true })
+    }
+  }
+  window.__player = { setPlaylist: setPlaylist }
+
+  document.addEventListener('keydown', function(e) {
     if (e.target != document.body) return
-    if (e.code == "Space") {
+    if (e.code == 'Space') {
       e.preventDefault()
       toggle()
-    } else if (e.code == "ArrowRight") {
-      load((cur + 1) % tracks.length, playing)
-    } else if (e.code == "ArrowLeft") {
-      load((cur - 1 + tracks.length) % tracks.length, playing)
     }
+    if (e.code == 'ArrowRight') nextTrack()
+    if (e.code == 'ArrowLeft') prevTrack()
   })
 }
 
-
-function gallery() {
+// gallery
+function initGallery() {
   var items = SITE.gallery.items
+  var fadeTime = 600 // same as the css
   var cur = 0
-  var queued = null
-  var fading = null
-  var timer = null
+  var pending = null
+  var fadeTimer = null
+  var autoTimer = null
 
-  var img = document.getElementById("gimg")
-  var num = document.getElementById("gnum")
-  var cap = document.getElementById("gcap")
-  var dots = document.getElementById("gdots")
+  var img = document.getElementById('gimg')
+  var num = document.getElementById('gnum')
+  var cap = document.getElementById('gcap')
+  var dots = document.getElementById('gdots')
 
-  function fade(on) {
-    img.classList.toggle("fade", on)
-    num.classList.toggle("fade", on)
-    cap.classList.toggle("fade", on)
+  function wrap(i) {
+    return ((i % items.length) + items.length) % items.length
   }
 
-  // if its mid fade use where its going
-  function where() {
-    return queued === null ? cur : queued
+  // where its going not where it is
+  function target() {
+    if (pending === null) return cur
+    return pending
   }
 
-  function goTo(i, auto) {
-    i = ((i % items.length) + items.length) % items.length
-    if (!auto) resetTimer()
-    if (fading) { queued = i; return }
-    if (i == cur) return
-    queued = i
-    fade(true)
-    fading = setTimeout(function() {
-      cur = queued
-      img.src = items[cur].image
-      num.textContent = items[cur].number
-      cap.textContent = items[cur].caption
-      var all = dots.querySelectorAll(".dot")
-      for (var d = 0; d < all.length; d++) all[d].classList.toggle("active", d == cur)
-      fade(false)
-      fading = null
-      queued = null
-    }, 600) // 600 = the css transition
+  function setFade(on) {
+    img.classList.toggle('fade', on)
+    num.classList.toggle('fade', on)
+    cap.classList.toggle('fade', on)
   }
 
-  function resetTimer() {
-    clearInterval(timer)
-    timer = setInterval(function() { goTo(where() + 1, true) }, 6000)
+  function show(idx) {
+    cur = idx
+    img.src = items[cur].image
+    num.textContent = items[cur].number
+    cap.textContent = items[cur].caption
+    var allDots = dots.querySelectorAll('.dot')
+    for (var i = 0; i < allDots.length; i++) {
+      allDots[i].classList.toggle('active', i == cur)
+    }
   }
 
-  document.getElementById("gprev").onclick = function() { goTo(where() - 1) }
-  document.getElementById("gnext").onclick = function() { goTo(where() + 1) }
-  dots.addEventListener("click", function(e) {
-    var d = e.target.closest(".dot")
+  function goTo(idx, auto) {
+    var next = wrap(idx)
+    if (!auto) restartAuto()
+    if (fadeTimer) {
+      pending = next
+      return
+    }
+    if (next == cur) return
+    pending = next
+    setFade(true)
+    fadeTimer = setTimeout(function() {
+      show(pending)
+      setFade(false)
+      fadeTimer = null
+      pending = null
+    }, fadeTime)
+  }
+
+  function restartAuto() {
+    clearInterval(autoTimer)
+    autoTimer = setInterval(function() {
+      goTo(target() + 1, true)
+    }, 6000)
+  }
+
+  document.getElementById('gprev').addEventListener('click', function() {
+    goTo(target() - 1)
+  })
+  document.getElementById('gnext').addEventListener('click', function() {
+    goTo(target() + 1)
+  })
+  dots.addEventListener('click', function(e) {
+    var d = e.target.closest('.dot')
     if (d) goTo(parseInt(d.dataset.idx))
   })
-  resetTimer()
+  restartAuto()
 
+  // swap gallery pics for her world
   window.__gallery = {
     setItems: function(newItems) {
-      if (!newItems || !newItems.length) return
-      clearTimeout(fading)
-      fading = null
-      queued = null
-      fade(false)
+      if (!newItems || newItems.length == 0) return
+      clearTimeout(fadeTimer)
+      fadeTimer = null
+      pending = null
+      setFade(false)
       items = newItems
       cur = 0
-      img.style.display = ""
+      img.style.display = ''
       img.src = items[0].image
       num.textContent = items[0].number
       cap.textContent = items[0].caption
-      dots.innerHTML = dotButtons(items.length)
-      resetTimer()
+      dots.innerHTML = dotsHtml(items.length)
+      restartAuto()
     }
   }
 }
 
-
+// bunny from dark crown from pink
 var BUNNY = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><defs><mask id="bunny-ear-mask"><rect width="24" height="24" fill="#fff"/><circle cx="12" cy="15.5" r="5.6" fill="#000"/></mask></defs><g mask="url(#bunny-ear-mask)"><g transform="translate(9.6 11) rotate(-9)"><path d="M-1.1 0C-2.1-2.6-2.2-6.2-1.5-8-1.1-9.1 1.1-9.1 1.5-8 2.2-6.2 2.1-2.6 1.1 0"/><path d="M0-2.4V-6.9" stroke-width="1" opacity=".7"/></g><path d="M13.3 10.5C13.1 8.3 13.4 6.3 14.3 5.1 15.2 3.9 16.9 3.6 18.6 4.3 19.8 4.8 19.9 6 18.9 6.5 17.7 7.1 16.5 7.2 15.7 8 15.1 8.7 15 9.8 15.2 10.6"/></g><circle cx="12" cy="15.5" r="5.6"/><circle cx="10" cy="15" r=".65" fill="currentColor" stroke="none"/><circle cx="14" cy="15" r=".65" fill="currentColor" stroke="none"/><path d="M11.4 16.4h1.2l-.6.65z" fill="currentColor" stroke-width=".6"/><path d="M12 17.05c-.2.6-.8.8-1.3.5M12 17.05c.2.6.8.8 1.3.5" stroke-width="1"/><ellipse cx="8.6" cy="16.9" rx="1" ry=".55" fill="currentColor" stroke="none" opacity=".4"/><ellipse cx="15.4" cy="16.9" rx="1" ry=".55" fill="currentColor" stroke="none" opacity=".4"/></svg>`
 var PAW = `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 11.2c-1.9 0-3.2 1.5-4.3 3.3-.9 1.4-2.4 2.4-2.6 4.2-.2 1.7 1 3 2.7 3 1.5 0 2.6-.7 4.2-.7s2.7.7 4.2.7c1.7 0 2.9-1.3 2.7-3-.2-1.8-1.7-2.8-2.6-4.2-1.1-1.8-2.4-3.3-4.3-3.3z"/><ellipse cx="9.1" cy="5.4" rx="2.1" ry="2.8" transform="rotate(-10 9.1 5.4)"/><ellipse cx="14.9" cy="5.4" rx="2.1" ry="2.8" transform="rotate(10 14.9 5.4)"/><ellipse cx="4.5" cy="10.4" rx="1.9" ry="2.5" transform="rotate(-28 4.5 10.4)"/><ellipse cx="19.5" cy="10.4" rx="1.9" ry="2.5" transform="rotate(28 19.5 10.4)"/></svg>`
 
-function favicon(her) {
-  var link = document.getElementById("fav")
-  if (!link) return
-  var svg = her ? BUNNY : PAW
-  svg = svg.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ')
-  svg = svg.replace(/currentColor/g, her ? "#ff8fbf" : "#111")
-  link.href = "data:image/svg+xml," + encodeURIComponent(svg)
+// paw for me bunny for her
+function setFavicon(her) {
+  var fav = document.getElementById('fav')
+  if (!fav) return
+  var svg = PAW
+  var color = '#111'
+  if (her) {
+    svg = BUNNY
+    color = '#ff8fbf'
+  }
+  svg = svg.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ')
+  svg = svg.replace(/currentColor/g, color)
+  fav.href = 'data:image/svg+xml,' + encodeURIComponent(svg)
 }
 
 // grah grah boom
-function swapPics(her) {
-  var av = document.querySelector(".sb-avatar img")
-  if (av) av.src = her ? HER_WORLD.avatar : SITE.user.avatar
+function swapImages(her) {
+  var av = document.querySelector('.sb-avatar img')
+  if (av) {
+    if (her) av.src = HER_WORLD.avatar
+    else av.src = SITE.user.avatar
+  }
 
-  if (window.__gallery) window.__gallery.setItems(her ? HER_WORLD.gallery : SITE.gallery.items)
+  if (window.__gallery) {
+    if (her) window.__gallery.setItems(HER_WORLD.gallery)
+    else window.__gallery.setItems(SITE.gallery.items)
+  }
 
-  var box = document.querySelector(".media-w")
+  // video or img, gotta make a new one cant just change the src
+  var box = document.querySelector('.media-w')
   if (!box) return
-  var m = her ? HER_WORLD.bottomMedia : SITE.bottomMedia
-  var old = box.querySelector("img, video")
+  var media = SITE.bottomMedia
+  if (her) media = HER_WORLD.bottomMedia
+  var old = box.querySelector('img, video')
   var el
-  // cant just change src when it goes from video to img so make a new one
-  if (/\.(mp4|webm|ogg)$/i.test(m.src)) {
-    el = document.createElement("video")
+  if (isVideo(media.src)) {
+    el = document.createElement('video')
     el.autoplay = true
     el.loop = true
     el.muted = true
     el.playsInline = true
-    el.setAttribute("muted", "")
-    el.setAttribute("playsinline", "")
+    el.setAttribute('muted', '')
+    el.setAttribute('playsinline', '')
   } else {
-    el = document.createElement("img")
-    el.alt = "media"
-    el.onerror = function() { this.style.display = "none" }
+    el = document.createElement('img')
+    el.alt = 'media'
+    el.onerror = function() { this.style.display = 'none' }
   }
-  el.src = m.src
+  el.src = media.src
   if (old) old.replaceWith(el)
   else box.prepend(el)
 }
 
+function setText(id, text) {
+  var el = document.getElementById(id)
+  if (el) el.textContent = text
+}
+
+// swap the text for her world
 function swapText(her) {
-  var w = her ? HER_WORLD : null
-  var el
+  var name = document.querySelector('.sb-username')
+  var about = document.querySelector('.about-txt')
+  if (her) {
+    if (name) name.textContent = HER_WORLD.name
+    if (about) about.textContent = HER_WORLD.about
+    setText('gal-title', HER_WORLD.galleryTitle)
+    setText('bottom-label', HER_WORLD.bottomMedia.label)
+  } else {
+    if (name) name.textContent = SITE.user.name
+    if (about) about.textContent = SITE.about
+    setText('gal-title', SITE.gallery.title)
+    setText('bottom-label', SITE.bottomMedia.label)
+  }
 
-  el = document.querySelector(".sb-username")
-  if (el) el.textContent = w ? w.name : SITE.user.name
-  el = document.querySelector(".about-txt")
-  if (el) el.textContent = w ? w.about : SITE.about
-  el = document.getElementById("gal-title")
-  if (el) el.textContent = w ? w.galleryTitle : SITE.gallery.title
-  el = document.getElementById("bottom-label")
-  if (el) el.textContent = w ? w.bottomMedia.label : SITE.bottomMedia.label
-
-  el = document.getElementById("links-section")
-  if (el) el.style.display = (her && HER_WORLD.hideLinks) ? "none" : ""
+  var links = document.getElementById('links-section')
+  if (links) {
+    if (her && HER_WORLD.hideLinks) links.style.display = 'none'
+    else links.style.display = ''
+  }
 }
 
 var herSide = false
 
 function setSide(her, animate) {
   herSide = her
-  var body = document.body
-  var btn = document.getElementById("her-bunny")
+  var bunny = document.getElementById('her-bunny')
 
   if (animate) {
-    body.classList.add("theme-transition")
-    setTimeout(function() { body.classList.remove("theme-transition") }, 1500)
+    document.body.classList.add('theme-transition')
+    setTimeout(function() {
+      document.body.classList.remove('theme-transition')
+    }, 1500)
   }
 
-  body.classList.toggle("princess-mode", her)
-  btn.innerHTML = her ? PAW : BUNNY
-  btn.setAttribute("aria-pressed", her ? "true" : "false")
-  btn.setAttribute("aria-label", her ? "Return to the dark world" : "Enter her world")
+  if (her) {
+    document.body.classList.add('princess-mode')
+    bunny.innerHTML = PAW
+    bunny.setAttribute('aria-pressed', 'true')
+    bunny.setAttribute('aria-label', 'Return to the dark world')
+  } else {
+    document.body.classList.remove('princess-mode')
+    bunny.innerHTML = BUNNY
+    bunny.setAttribute('aria-pressed', 'false')
+    bunny.setAttribute('aria-label', 'Enter her world')
+  }
 
   if (HER_WORLD.swapMusic && window.__player) {
-    window.__player.setPlaylist(her ? HER_WORLD.music.tracks : SITE.music.tracks, { autoplay: animate, force: her && animate })
+    var tracks = SITE.music.tracks
+    if (her) tracks = HER_WORLD.music.tracks
+    window.__player.setPlaylist(tracks, { autoplay: animate, force: her && animate })
   }
-  if (HER_WORLD.swapImages) swapPics(her)
-  favicon(her)
+  if (HER_WORLD.swapImages) swapImages(her)
+  setFavicon(her)
   swapText(her)
-  setDiscordId(her ? HER_WORLD.discordUserId : SITE.user.discordUserId)
 
-  lsSet("her_world", her ? "1" : "0")
+  // her lanyard on her side
+  if (her) setDiscordId(HER_WORLD.discordUserId)
+  else setDiscordId(SITE.user.discordUserId)
+
+  if (her) save('her_world', '1')
+  else save('her_world', '0')
 }
 
-function herWorld() {
-  var btn = document.getElementById("her-bunny")
-  if (!btn) return
+function initHerWorld() {
+  var bunny = document.getElementById('her-bunny')
+  if (!bunny) return
 
-  btn.innerHTML = BUNNY
-  btn.addEventListener("click", function() {
-    var site = location.hostname.replace(/^www\./, "")
-    if (site == "boyfie.org") {
-      location.href = "https://girlfie.org"
-    } else if (site == "girlfie.org") {
-      location.href = "https://boyfie.org"
-    } else {
-      setSide(!herSide, true)
+  bunny.innerHTML = BUNNY
+  bunny.addEventListener('click', function() {
+    var site = location.hostname.replace(/^www\./, '')
+    if (site == 'boyfie.org') {
+      location.href = 'https://girlfie.org'
+      return
     }
+    if (site == 'girlfie.org') {
+      location.href = 'https://boyfie.org'
+      return
+    }
+    setSide(!herSide, true)
   })
 
-  // ?her and ?me win, then the domain, then last time
-  var q = new URLSearchParams(location.search)
-  var site = location.hostname.replace(/^www\./, "")
-  var her
-  if (q.has("her")) her = true
-  else if (q.has("me")) her = false
-  else if (site == "girlfie.org") her = true
-  else if (site == "boyfie.org") her = false
-  else her = lsGet("her_world") == "1"
+  // ?her / ?me first then the domain then whatever was saved
+  var params = new URLSearchParams(location.search)
+  var host = location.hostname.replace(/^www\./, '')
+  var start = false
+  if (params.has('her')) start = true
+  else if (params.has('me')) start = false
+  else if (host == 'girlfie.org') start = true
+  else if (host == 'boyfie.org') start = false
+  else start = getSaved('her_world') == '1'
 
-  favicon(her)
+  setFavicon(start)
 
-  var name = her ? HER_WORLD.name : SITE.user.name
-  var txt = document.querySelector(".intro-text")
-  if (txt) txt.textContent = name
-  var intro = document.getElementById("intro")
-  if (intro) intro.setAttribute("aria-label", name)
+  var name = SITE.user.name
+  if (start) name = HER_WORLD.name
+  var introText = document.querySelector('.intro-text')
+  if (introText) introText.textContent = name
+  var intro = document.getElementById('intro')
+  if (intro) intro.setAttribute('aria-label', name)
   document.title = name
 
-  if (her) setSide(true, false)
+  if (start) setSide(true, false)
 }
 
+// which discord lanyard shows
 var discordId = SITE.user.discordUserId
 function setDiscordId(id) {
   if (!id || id == discordId) return
@@ -1205,147 +1311,183 @@ function setDiscordId(id) {
   fetchDiscordPresence()
 }
 
-makeSidebar()
-makeMain()
-player()
-gallery()
-herWorld()
-
+// boot
+buildSidebar()
+buildMain()
+initPlayer()
+initGallery()
+initHerWorld()
 
 // lanyard shit
 console.log("Lanyard script running")
 
-var actTimer = null
+var activityTimer = null
 
-function assetUrl(a, appId) {
-  if (!a) return null
-  if (a.startsWith("spotify:")) return "https://i.scdn.co/image/" + a.slice(8)
-  if (a.startsWith("mp:")) return "https://media.discordapp.net/" + a.slice(3)
-  return "https://cdn.discordapp.com/app-assets/" + appId + "/" + a + ".png"
+function activityImage(asset, appId) {
+  if (!asset) return null
+  if (asset.indexOf('spotify:') == 0) return 'https://i.scdn.co/image/' + asset.slice(8)
+  if (asset.indexOf('mp:') == 0) return 'https://media.discordapp.net/' + asset.slice(3)
+  return 'https://cdn.discordapp.com/app-assets/' + appId + '/' + asset + '.png'
 }
 
-function since(ms) {
+function twoDigits(n) {
+  if (n < 10) return '0' + n
+  return '' + n
+}
+
+function elapsed(ms) {
   if (ms < 0) ms = 0
-  var total = Math.floor(ms / 1000)
-  var h = Math.floor(total / 3600)
-  var m = Math.floor(total % 3600 / 60)
-  var s = total % 60
-  if (m < 10) m = "0" + m
-  if (s < 10) s = "0" + s
-  return h > 0 ? h + ":" + m + ":" + s : m + ":" + s
+  var s = Math.floor(ms / 1000)
+  var h = Math.floor(s / 3600)
+  var m = Math.floor((s % 3600) / 60)
+  var sec = s % 60
+  if (h > 0) return h + ':' + twoDigits(m) + ':' + twoDigits(sec)
+  return twoDigits(m) + ':' + twoDigits(sec)
 }
 
-function esc(str) {
-  return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;")
+// so names n stuff from discord cant break the page
+function clean(s) {
+  return String(s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;')
 }
 
 function showActivity(act) {
-  var box = document.getElementById("discord-activity")
+  var box = document.getElementById('discord-activity')
   if (!box) return
-  if (actTimer) { clearInterval(actTimer); actTimer = null }
-  if (!act) { box.innerHTML = ""; return }
+  if (activityTimer) {
+    clearInterval(activityTimer)
+    activityTimer = null
+  }
+  if (!act) {
+    box.innerHTML = ''
+    return
+  }
 
-  var label = ["Playing", "Streaming", "Listening to", "Watching"][act.type] || "activity"
-  var big = act.assets && act.assets.large_image ? assetUrl(act.assets.large_image, act.application_id) : null
-  var small = act.assets && act.assets.small_image ? assetUrl(act.assets.small_image, act.application_id) : null
+  var label = 'activity'
+  if (act.type == 0) label = 'Playing'
+  if (act.type == 1) label = 'Streaming'
+  if (act.type == 2) label = 'Listening to'
+  if (act.type == 3) label = 'Watching'
+
+  var bigImg = null
+  var smallImg = null
+  if (act.assets && act.assets.large_image) bigImg = activityImage(act.assets.large_image, act.application_id)
+  if (act.assets && act.assets.small_image) smallImg = activityImage(act.assets.small_image, act.application_id)
   var start = act.timestamps && act.timestamps.start
 
-  var html = `
-    <div class="section-lbl">${esc(label)}</div>
-    <div class="status-box" style="align-items:flex-start;padding:11px 12px">`
-  if (big) {
-    html += `
+  var art = ''
+  if (bigImg) {
+    var small = ''
+    if (smallImg) small = '<img class="act-art-sm" src="' + smallImg + '" alt="" onerror="this.remove()" />'
+    art = `
         <div class="act-art">
-          <img src="${big}" alt="" onerror="this.parentElement.style.display='none'" />
-          ${small ? `<img class="act-art-sm" src="${small}" alt="" onerror="this.remove()" />` : ""}
+          <img src="${bigImg}" alt="" onerror="this.parentElement.style.display='none'" />
+          ${small}
         </div>`
   }
-  html += `
+
+  var details = ''
+  if (act.details) details = '<div class="s-handle" style="white-space:normal;font-size:9.5px;color:var(--soft);margin-top:3px">' + clean(act.details) + '</div>'
+  var state = ''
+  if (act.state) state = '<div class="s-handle" style="white-space:normal;font-size:9.5px;margin-top:2px">' + clean(act.state) + '</div>'
+  var time = ''
+  if (start) time = '<div class="s-handle" id="act-elapsed" style="margin-top:4px">' + elapsed(Date.now() - start) + ' elapsed</div>'
+
+  box.innerHTML = `
+    <div class="section-lbl">${clean(label)}</div>
+    <div class="status-box" style="align-items:flex-start;padding:11px 12px">
+      ${art}
       <div class="s-info" style="min-width:0;flex:1">
-        <div class="s-name" style="font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(act.name || "")}</div>`
-  if (act.details) html += `<div class="s-handle" style="white-space:normal;font-size:9.5px;color:var(--soft);margin-top:3px">${esc(act.details)}</div>`
-  if (act.state) html += `<div class="s-handle" style="white-space:normal;font-size:9.5px;margin-top:2px">${esc(act.state)}</div>`
-  if (start) html += `<div class="s-handle" id="act-elapsed" style="margin-top:4px">${since(Date.now() - start)} elapsed</div>`
-  html += `
+        <div class="s-name" style="font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${clean(act.name || '')}</div>
+        ${details}
+        ${state}
+        ${time}
       </div>
     </div>
   `
-  box.innerHTML = html
 
   if (start) {
-    var el = box.querySelector("#act-elapsed")
-    actTimer = setInterval(function() {
+    var el = box.querySelector('#act-elapsed')
+    activityTimer = setInterval(function() {
       if (el && el.isConnected) {
-        el.textContent = since(Date.now() - start) + " elapsed"
+        el.textContent = elapsed(Date.now() - start) + ' elapsed'
       } else {
-        clearInterval(actTimer)
-        actTimer = null
+        clearInterval(activityTimer)
+        activityTimer = null
       }
     }, 1000)
   }
 }
 
+// fill one status box
 function paintStatus(box, d) {
   if (!box || !d) return
-  var st = d.discord_status || "offline"
+  var status = d.discord_status || 'offline'
 
-  var dot = box.querySelector(".s-dot")
-  var txt = box.querySelector(".s-status-text")
+  var dot = box.querySelector('.s-dot')
   if (dot) {
-    dot.classList.remove("s-online", "s-idle", "s-dnd", "s-offline")
-    dot.classList.add("s-" + st)
+    dot.classList.remove('s-online', 's-idle', 's-dnd', 's-offline')
+    dot.classList.add('s-' + status)
   }
-  if (txt) {
-    txt.classList.remove("s-online", "s-idle", "s-dnd", "s-offline")
-    txt.classList.add("s-" + st)
-    txt.textContent = st
+  var statusText = box.querySelector('.s-status-text')
+  if (statusText) {
+    statusText.classList.remove('s-online', 's-idle', 's-dnd', 's-offline')
+    statusText.classList.add('s-' + status)
+    statusText.textContent = status
   }
 
   var u = d.discord_user || {}
-  var shown = u.global_name || u.username
-  var n = box.querySelector(".s-name")
-  var h = box.querySelector(".s-handle")
-  if (n && shown) n.textContent = shown
-  if (h && u.username) h.textContent = "@" + u.username
+  var displayName = u.global_name || u.username
+  var nameEl = box.querySelector('.s-name')
+  var handleEl = box.querySelector('.s-handle')
+  if (nameEl && displayName) nameEl.textContent = displayName
+  if (handleEl && u.username) handleEl.textContent = '@' + u.username
 
-  // server tag thing
+  // server tag next to the name
   var clan = u.clan || u.primary_guild
-  var row = box.querySelector(".s-name-row")
-  if (row) {
-    var oldTag = row.querySelector(".s-clan")
+  var nameRow = box.querySelector('.s-name-row')
+  if (nameRow) {
+    var oldTag = nameRow.querySelector('.s-clan')
     if (oldTag) oldTag.remove()
     if (clan && clan.tag && clan.identity_enabled !== false) {
-      var tag = document.createElement("span")
-      tag.className = "s-clan"
-      var badge = ""
-      if (clan.badge && clan.identity_guild_id) badge = `<img src="https://cdn.discordapp.com/clan-badges/${clan.identity_guild_id}/${clan.badge}.png?size=16" alt="" onerror="this.remove()" />`
-      tag.innerHTML = badge + "<span>" + esc(clan.tag) + "</span>"
-      row.appendChild(tag)
+      var badge = ''
+      if (clan.badge && clan.identity_guild_id) {
+        badge = '<img src="https://cdn.discordapp.com/clan-badges/' + clan.identity_guild_id + '/' + clan.badge + '.png?size=16" alt="" onerror="this.remove()" />'
+      }
+      var tag = document.createElement('span')
+      tag.className = 's-clan'
+      tag.innerHTML = badge + '<span>' + clean(clan.tag) + '</span>'
+      nameRow.appendChild(tag)
     }
   }
 
-  var av = box.querySelector(".disc-av")
-  if (!av || !u.id || !u.avatar) return
-  var url = `https://cdn.discordapp.com/avatars/${u.id}/${u.avatar}.png?size=128`
-  var img = av.querySelector("img.disc-avatar")
-  if (!img) {
-    var svg = av.querySelector("svg")
-    if (svg) svg.remove()
-    img = document.createElement("img")
-    img.className = "disc-avatar"
-    img.alt = shown || ""
-    img.onerror = function() { this.remove() }
-    av.appendChild(img)
+  var discAv = box.querySelector('.disc-av')
+  if (discAv && u.id && u.avatar) {
+    var avatarUrl = 'https://cdn.discordapp.com/avatars/' + u.id + '/' + u.avatar + '.png?size=128'
+    var img = discAv.querySelector('img.disc-avatar')
+    if (!img) {
+      var svg = discAv.querySelector('svg')
+      if (svg) svg.remove()
+      img = document.createElement('img')
+      img.className = 'disc-avatar'
+      img.alt = displayName || ''
+      img.onerror = function() { this.remove() }
+      discAv.appendChild(img)
+    }
+    if (img.src != avatarUrl) img.src = avatarUrl
   }
-  if (img.src != url) img.src = url
 }
 
 async function lanyard(id) {
   if (!id) return null
   try {
-    let r = await fetch("https://api.lanyard.rest/v1/users/" + id)
-    let j = await r.json()
-    if (j && j.success && j.data) return j.data
+    var res = await fetch('https://api.lanyard.rest/v1/users/' + id)
+    var data = await res.json()
+    if (data && data.success && data.data) return data.data
     return null
   } catch (err) {
     console.log("Lanyard fetch failed", id, err)
@@ -1354,100 +1496,130 @@ async function lanyard(id) {
 }
 
 async function fetchDiscordPresence() {
-  let d = await lanyard(discordId)
+  var d = await lanyard(discordId)
   if (!d) return
-  paintStatus(document.getElementById("status-primary"), d)
-  // type 4 is custom status skip it
-  let act = (d.activities || []).find(function(a) { return a.type != 4 })
+  paintStatus(document.getElementById('status-primary'), d)
+
+  // first activity thats not a custom status
+  var act = null
+  var acts = d.activities || []
+  for (var i = 0; i < acts.length; i++) {
+    if (acts[i].type != 4) {
+      act = acts[i]
+      break
+    }
+  }
   showActivity(act)
 }
 
-async function fetchAlts() {
-  var boxes = document.querySelectorAll(".alt-box")
+// the alt cards behind the main one, my side only
+async function fetchAltPresences() {
+  var boxes = document.querySelectorAll('.alt-box')
   for (var i = 0; i < boxes.length; i++) {
     var d = await lanyard(boxes[i].dataset.uid)
     if (d) paintStatus(boxes[i], d)
   }
-  stack()
+  layoutStack()
 }
 
+var peek = 7 // how much of each card behind shows
+var gap = 10 // spacing when its open
 var stackOpen = false
 
-// had to measure it, hardcoding the height broke w long names
-function stack() {
-  var s = document.getElementById("acct-stack")
-  var main = document.getElementById("status-primary")
-  if (!s || !main) return
-  var alts = s.querySelectorAll(".alt-box")
-  if (!alts.length) return
+// measure it bc the height moves w fonts n long names
+function layoutStack() {
+  var stack = document.getElementById('acct-stack')
+  if (!stack) return
+  var main = document.getElementById('status-primary')
+  var alts = stack.querySelectorAll('.alt-box')
+  if (!main || alts.length == 0) return
 
   var h = main.offsetHeight
   for (var i = 0; i < alts.length; i++) {
     var n = i + 1
-    if (stackOpen) alts[i].style.transform = "translateY(" + n * (h + 10) + "px) scale(1)"
-    else alts[i].style.transform = "translateY(" + n * 7 + "px) scale(" + (1 - n * 0.03).toFixed(3) + ")"
+    if (stackOpen) {
+      alts[i].style.transform = 'translateY(' + (n * (h + gap)) + 'px) scale(1)'
+    } else {
+      alts[i].style.transform = 'translateY(' + (n * peek) + 'px) scale(' + (1 - n * 0.03).toFixed(3) + ')'
+    }
   }
-  s.style.height = (stackOpen ? h + alts.length * (h + 10) : h + alts.length * 7) + "px"
+  if (stackOpen) stack.style.height = (h + alts.length * (h + gap)) + 'px'
+  else stack.style.height = (h + alts.length * peek) + 'px'
 }
 
-function setupAlts() {
-  var s = document.getElementById("acct-stack")
-  if (!s || !s.querySelector(".alt-box")) return
+function initAlts() {
+  var stack = document.getElementById('acct-stack')
+  if (!stack || !stack.querySelector('.alt-box')) return
 
-  function flip() {
-    if (document.body.classList.contains("princess-mode")) return
+  function toggleStack() {
+    if (document.body.classList.contains('princess-mode')) return
     stackOpen = !stackOpen
-    s.classList.toggle("open", stackOpen)
-    s.setAttribute("aria-expanded", stackOpen ? "true" : "false")
-    stack()
+    if (stackOpen) {
+      stack.classList.add('open')
+      stack.setAttribute('aria-expanded', 'true')
+    } else {
+      stack.classList.remove('open')
+      stack.setAttribute('aria-expanded', 'false')
+    }
+    layoutStack()
   }
 
-  s.addEventListener("click", flip)
-  s.addEventListener("keydown", function(e) {
-    if (e.code == "Enter" || e.code == "Space") {
+  stack.addEventListener('click', toggleStack)
+  stack.addEventListener('keydown', function(e) {
+    if (e.code == 'Enter' || e.code == 'Space') {
       e.preventDefault()
-      flip()
+      toggleStack()
     }
   })
-  window.addEventListener("resize", stack)
-  stack()
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(stack)
+  window.addEventListener('resize', layoutStack)
+  layoutStack()
+  // fonts load late n change the height
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutStack)
 }
 
-function startLanyard() {
-  setupAlts()
+function bootLanyard() {
+  initAlts()
   fetchDiscordPresence()
-  fetchAlts()
+  fetchAltPresences()
   setInterval(fetchDiscordPresence, 15000)
-  setInterval(fetchAlts, 30000)
+  setInterval(fetchAltPresences, 30000)
 }
 
-if (document.readyState == "loading") document.addEventListener("DOMContentLoaded", startLanyard)
-else startLanyard()
+if (document.readyState == 'loading') document.addEventListener('DOMContentLoaded', bootLanyard)
+else bootLanyard()
 
-
-var intro = document.getElementById("intro")
-var introDone = false
+// overlay
+var intro = document.getElementById('intro')
+var introGone = false
 
 function closeIntro() {
-  if (introDone) return
-  introDone = true
-  intro.classList.add("hide")
-  document.body.classList.remove("intro-active")
+  if (introGone) return
+  introGone = true
+  intro.classList.add('hide')
+  document.body.classList.remove('intro-active')
+
   // msuciccccc
-  if (window.__playerAudio) window.__playerAudio.play().catch(function(){})
-  setTimeout(function() { intro.remove() }, 2700)
+  if (window.__playerAudio) {
+    window.__playerAudio.play().catch(function() {})
+  }
+
+  setTimeout(function() {
+    intro.remove()
+  }, 2700)
 }
 
 if (intro) {
-  // 2 frames or the fade doesnt happen
+  // wait a frame or theres nothing to fade from
   requestAnimationFrame(function() {
-    requestAnimationFrame(function() { intro.classList.add("ready") })
+    requestAnimationFrame(function() {
+      intro.classList.add('ready')
+    })
   })
-  intro.addEventListener("click", closeIntro, { once: true })
-  intro.setAttribute("tabindex", "0")
-  intro.addEventListener("keydown", function(e) {
-    if (e.code == "Enter" || e.code == "Space") {
+  // no auto dismiss, u gotta click
+  intro.addEventListener('click', closeIntro, { once: true })
+  intro.setAttribute('tabindex', '0')
+  intro.addEventListener('keydown', function(e) {
+    if (e.code == 'Enter' || e.code == 'Space') {
       e.preventDefault()
       closeIntro()
     }
