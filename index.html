@@ -1268,6 +1268,15 @@ function initHerWorld() {
 
   bunny.innerHTML = BUNNY
   bunny.addEventListener('click', function() {
+    var site = location.hostname.replace(/^www\./, '')
+    if (site == 'boyfie.org') {
+      location.href = 'https://girlfie.org'
+      return
+    }
+    if (site == 'girlfie.org') {
+      location.href = 'https://boyfie.org'
+      return
+    }
     setSide(!herSide, true)
   })
 
