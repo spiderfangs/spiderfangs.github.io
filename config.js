@@ -55,7 +55,7 @@ const HER_WORLD = {
   name: "kylie",
   about: "pink princess kiddo",
   galleryTitle: "gallery",
-  wallTitle: "say hi to us",
+  wallTitle: "leave a cutie mark",
   hideLinks: true,
 
   music: {
