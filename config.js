@@ -29,9 +29,9 @@ const SITE = {
   gallery: {
     title: "gallery",
     items: [
-      { image: "images/grunge.jpg", caption: "", number: "01 / 04" },
-      { image: "images/adore.jpg", caption: "i love her", number: "02 / 04" },
-      { image: "images/nosferatu.jpg", caption: "^,..,^", number: "03 / 04" },
+      { image: "images/grunge.jpg", caption: "", number: "01 / 05" },
+      { image: "images/adore.jpg", caption: "i love her", number: "02 / 05" },
+      { image: "images/nosferatu.jpg", caption: "^,..,^", number: "03 / 05" },
       { image: "images/us.jpg", caption: "us", number: "04 / 04" },
     ],
   },
@@ -70,10 +70,11 @@ const HER_WORLD = {
 
   avatar: "images/her/puppy.png",
   gallery: [
-    { image: "images/her/shoes.png", caption: "us", number: "01 / 04" },
-    { image: "images/her/bunny.webp", caption: "littl bun", number: "02 / 04" },
-    { image: "images/her/mew.jpg", caption: "memory!!!", number: "03 / 04" },
-    { image: "images/her/04.jpg", caption: "i love lilies of the valley", number: "04 / 04" },
+    { image: "images/her/shoes.png", caption: "us", number: "01 / 05" },
+    { image: "images/her/bunny.webp", caption: "littl bun", number: "02 / 05" },
+    { image: "images/her/mew.jpg", caption: "memory!!!", number: "03 / 05" },
+    { image: "images/her/04.jpg", caption: "i love lilies of the valley", number: "04 / 05" },
+    { image: "images/her/orchid.jpg", caption: "fav flower :3", number: "05 / 05" },
   ],
   bottomMedia: { src: "images/her/bottom.jpg", label: "bunny princess kylie" },
 }
