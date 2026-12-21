@@ -72,7 +72,7 @@ const HER_WORLD = {
   gallery: [
     { image: "images/her/shoes.png", caption: "us", number: "01 / 04" },
     { image: "images/her/bunny.webp", caption: "littl bun", number: "02 / 04" },
-    { image: "images/her/01.jpg", caption: "memory!!!", number: "03 / 04" },
+    { image: "images/her/mew.jpg", caption: "memory!!!", number: "03 / 04" },
     { image: "images/her/04.jpg", caption: "i love lilies of the valley", number: "04 / 04" },
   ],
   bottomMedia: { src: "images/her/bottom.jpg", label: "bunny princess kylie" },
