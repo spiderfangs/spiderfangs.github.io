@@ -630,6 +630,14 @@ function initWall() {
   setText('wall-title', SITE.wall.title)
   nameBox.value = getSaved('wall_name') || ''
 
+  // opening the private link (#key=...) once saves this browser's key for the locked names,
+  // then the key is wiped from the address bar so it doesnt get shared by accident
+  var keyMatch = location.hash.match(/[#&]key=([A-Za-z0-9_-]{16,})/)
+  if (keyMatch) {
+    save('wall_key', keyMatch[1])
+    history.replaceState(null, '', location.pathname + location.search)
+  }
+
   function show() {
     list.innerHTML = ''
     if (!entries.length) {
@@ -688,6 +696,7 @@ function initWall() {
         body: bodyBox.value,
         side: side,
         website: document.getElementById('wall-web').value,
+        key: getSaved('wall_key') || '',
       }),
     })
       .then(function(r) { return r.json() })
